@@ -7,6 +7,7 @@
        "pdf"    → scrolling page viewer. `pages` = images of each PDF page
                   (export your PDF pages as JPG/PNG, e.g. assets/nivea/cs-1.jpg).
                   Leave `pages` empty to show placeholder pages.
+       "video"  → a video that plays inside the window. `src` = .mp4 file.
        "scroll" → one long design image scrolled inside the window
                   (e.g. a full website screen). `image` = path to the image.
                   Leave empty to show a placeholder.
@@ -40,11 +41,40 @@ window.PORTFOLIO = {
   // To turn on: { title: "Song", artist: "Artist", src: "assets/music/song.mp3", cover: "assets/music/cover.jpg" }
   music: [],
 
+  // About window: photo + intro at the top, then sections, then a photo grid.
+  // Sections use the same formatting as project docs ("# Heading", ["bullet", "list"]).
+  // Each photo: src (large) · thumb (small, for the grid) · caption · pos (which part to keep when cropped square)
   about: {
     title: "About info.txt",
+    width: 540, height: 600,
+    photo: "assets/about/main.jpg",
+    hello: "Hi, I'm Joe",
+    role: "UI/UX & Motion Graphic Designer",
+    facts: ["Assistant Manager, UI/UX", "9+ years in design", "From Chennai · Based in Bangalore"],
     body: [
-      "I'm a UI/UX & Motion Graphics Designer with an overall experience of 9+ years in the media field.",
-      "Mentoring in designing is also a skill that I practice in as it helps me learn new skills. I love to work alongside designers to see their vision come to life and help pull off pixel perfection."
+      "# What I do",
+      "I lead a UI/UX team as an Assistant Manager, finding and fixing real user problems in an app product.",
+      "# How I got here",
+      "I started out in graphic design. Out of curiosity, and wanting to be a jack of all trades, I kept picking up new software along the way. That range led me to lead teams on website and motion graphics projects at different companies, before I moved fully into UI/UX.",
+      "# What's next",
+      ["Experimenting more with AI in my work, for research and as a tool to work faster", "Bringing 3D objects from Blender into my designs"],
+      "# Off the clock",
+      "You'll usually find me outdoors. I play Ultimate Frisbee and travel for tournaments across India, and play badminton every week to stay fit. Most weekends I'm on a short bike trip around the state, or travelling somewhere new.",
+      "# Photos"
+    ],
+    photos: [
+      { src: "assets/about/frisbee-match.jpg",  thumb: "assets/about/frisbee-match-t.jpg",  caption: "Tournament day",  pos: "50% 40%" },
+      { src: "assets/about/hilltop-break.jpg",  thumb: "assets/about/hilltop-break-t.jpg",  caption: "Hilltop break",   pos: "60% 60%" },
+      { src: "assets/about/the-bike.jpg",       thumb: "assets/about/the-bike-t.jpg",       caption: "My ride",         pos: "50% 62%" },
+      { src: "assets/about/frisbee-throw.jpg",  thumb: "assets/about/frisbee-throw-t.jpg",  caption: "Frisbee",         pos: "40% 50%" },
+      { src: "assets/about/badminton.jpg",      thumb: "assets/about/badminton-t.jpg",      caption: "Weekly badminton", pos: "60% 40%" },
+      { src: "assets/about/design-event.jpg",   thumb: "assets/about/design-event-t.jpg",   caption: "Config '26",      pos: "50% 45%" },
+      { src: "assets/about/lakeside.jpg",       thumb: "assets/about/lakeside-t.jpg",       caption: "Lakeside",        pos: "50% 70%" },
+      { src: "assets/about/stream-stop.jpg",    thumb: "assets/about/stream-stop-t.jpg",    caption: "Trail stop",      pos: "70% 35%" },
+      { src: "assets/about/tea-hills.jpg",      thumb: "assets/about/tea-hills-t.jpg",      caption: "Tea hills",       pos: "50% 60%" },
+      { src: "assets/about/beach.jpg",          thumb: "assets/about/beach-t.jpg",          caption: "By the sea",      pos: "40% 60%" },
+      { src: "assets/about/snorkelling.jpg",    thumb: "assets/about/snorkelling-t.jpg",    caption: "Snorkelling",     pos: "50% 70%" },
+      { src: "assets/about/island-boat.jpg",    thumb: "assets/about/island-boat-t.jpg",    caption: "Island hopping",  pos: "40% 60%" }
     ]
   },
 
@@ -81,6 +111,13 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      name: "Fable",
+      files: [
+        // type "video": plays inside the window (muted, looping, with controls). poster = still shown while loading.
+        { type: "video", name: "Design pitch.mp4", title: "Fable — Design pitch", src: "assets/fable/pitch.mp4", poster: "assets/fable/poster.jpg" }
+      ]
+    },
+    {
       name: "ARCON",
       files: [
         { type: "doc", name: "About the project.txt", width: 460, height: 540, body: [
@@ -102,7 +139,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      name: "Render Clinic",
+      name: "Render",
       files: [
         { type: "doc", name: "About the project.txt", width: 460, height: 560, body: [
           "# Render Clinic",
@@ -134,45 +171,10 @@ window.PORTFOLIO = {
       ]
     },
     {
-      name: "NIVEA",
-      files: [
-        { type: "doc", name: "About the project.txt", body: [
-          "Write a short brief here: the client, the problem, and your role.",
-          "Then list what you did — research, UI, motion, design system — and the outcome."
-        ]},
-        { type: "pdf", name: "Case study.pdf", pages: [] },
-        { type: "scroll", name: "Website design.png", image: "" }
-      ]
-    },
-    {
-      name: "UltraTech",
-      files: [
-        { type: "doc", name: "About the project.txt", body: ["Project description goes here."] },
-        { type: "pdf", name: "Case study.pdf", pages: [] },
-        { type: "scroll", name: "App screens.png", image: "" }
-      ]
-    },
-    {
-      name: "TATA Neu",
-      files: [
-        { type: "doc", name: "About the project.txt", body: ["Project description goes here."] },
-        { type: "pdf", name: "Case study.pdf", pages: [] },
-        { type: "scroll", name: "Design.png", image: "" }
-      ]
-    },
-    {
-      name: "MSD",
-      files: [
-        { type: "doc", name: "About the project.txt", body: ["Project description goes here."] },
-        { type: "pdf", name: "Case study.pdf", pages: [] }
-      ]
-    },
-    {
       name: "HCCB",
       files: [
         { type: "doc", name: "About the project.txt", body: ["Project description goes here."] },
-        // openOnStart: true → this window is already open when the site loads (as in the Figma frame)
-        { type: "scroll", name: "Website design", title: "HCCB Beverages Website", image: "assets/hccb/website.jpg", openOnStart: true }
+        { type: "scroll", name: "Website design", title: "HCCB Beverages Website", image: "assets/hccb/website.jpg" }
       ]
     }
   ]
