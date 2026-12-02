@@ -134,6 +134,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wb.dark,.wb.dark .sc{background:#000}
 .vid{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 
+/* desktop widgets (clock · weather · calendar) */
+.wdg{position:absolute;top:47px;right:39px;display:grid;grid-template-columns:180px 304px;grid-template-rows:180px 169px;gap:13px 18px;z-index:0;pointer-events:none}
+.wdg>*{background:#fff;border-radius:21px;pointer-events:auto}
+.wdg .clk{border-radius:50%}
+.wdg .clk svg{display:block;width:180px;height:180px}
+.wdg .wx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:11px;font-weight:500;color:#000}
+.wdg .wx svg{display:block;width:96px;height:84px}
+.wdg .cal{grid-column:2;grid-row:1/3;padding:24px 28px 20px 24px;color:#000}
+.wdg .cal h4{margin:0;padding-bottom:12px;border-bottom:1px solid #000;font-size:15px;font-weight:700}
+.wdg .cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:15px;margin-top:40px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.wdg .cal .g b{font-weight:700;margin-bottom:9px}
+.wdg .cal .g span{line-height:23px}
+.wdg .cal .red{color:#ff0909}
+.wdg .cal .today{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:30px;height:30px;margin:-3.5px 0;line-height:1;vertical-align:top;border-radius:50%;background:var(--gold);border:1.5px solid #000;color:#000}
+.wdg{transition:filter .3s ease,opacity .3s ease}
+.wdg.dim{filter:blur(2.5px) saturate(.85);opacity:.7}
+.wdg.dim,.wdg.dim>*{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wdg{transition:none}}
+@media (max-width:700px){.wdg{display:none}}
 /* window contents */
 .grid{display:flex;flex-wrap:wrap;gap:30px 22px;padding:40px 44px;align-content:flex-start}
 .txt{background:#fff;padding:34px 18px 40px;font-size:16px;line-height:1.2;color:var(--text);user-select:text;-webkit-user-select:text;max-width:68ch}
@@ -293,6 +312,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </header>
 <main class="desk" id="desk">
   <div class="dicons" id="dicons"></div>
+  <div class="wdg" id="wdg" aria-label="Clock, weather and calendar">
+    <div class="clk" role="img" aria-label="Clock"><svg viewBox="0 0 180 180">
+      <line class="hand" id="hH" x1="90" y1="97" x2="90" y2="40" stroke="#BFC8CF" stroke-width="14" stroke-linecap="round" style="transform-origin:90px 90px"/>
+      <line class="hand" id="hM" x1="90" y1="97" x2="90" y2="16" stroke="#3D474D" stroke-width="14" stroke-linecap="round" style="transform-origin:90px 90px"/>
+      <circle id="hS" cx="90" cy="21" r="6.5" fill="#94DFE1" style="transform-origin:90px 90px"/>
+    </svg></div>
+    <div class="wx" id="wx"><svg viewBox="0 0 96 84" id="wxIcon"></svg><span id="wxText">— Bangalore</span></div>
+    <div class="cal" id="cal"><h4 id="calM"></h4><div class="g" id="calG"></div></div>
+  </div>
 </main>
 <nav class="dock" id="dock" aria-label="Dock">
   <svg class="shelf" viewBox="0 0 832 60" preserveAspectRatio="none" aria-hidden="true">
@@ -393,7 +421,7 @@ function closeProfile() { if (pc.hidden) return; pc.hidden = true; me.setAttribu
 me.addEventListener('click', e => { e.stopPropagation(); if (pc.hidden) { pc.hidden = false; me.setAttribute('aria-expanded', 'true'); play('open'); } else closeProfile(); });
 document.addEventListener('pointerdown', e => { if (!pc.hidden && !pc.contains(e.target) && !me.contains(e.target)) closeProfile(); });
 pc.querySelectorAll('a').forEach(a => a.addEventListener('click', () => play('click')));
-const clock = () => { const d = new Date(); $('#date').textContent = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); $('#clock').textContent = d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); };
+const clock = () => { const d = new Date(); $('#date').textContent = d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}); $('#clock').textContent = d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', hour12:true}); };
 clock(); setInterval(clock, 10000);
 
 /* ---------- icons: click = select, double-click = open ---------- */
@@ -746,7 +774,6 @@ const openProjects = () => openWin('projects', {slot:'projects', title:'Projects
   render: sc => gridBody(sc, C.projects.map(p => ({icon:ICON.folder, label:p.name, open:() => openProject(p)})))});
 function openProject(p) {
   const id = 'p-' + slug(p.name);
-  try { history.replaceState(null, '', '#' + slug(p.name)); } catch (e) {}
   openWin(id, {cascade:true, title:p.name, icon:ICON.folder, color:'#9999ff', w:620, h:400,
     render: sc => gridBody(sc, p.files.map((f, i) => ({icon:fileIcon(f.type), label:f.name, open:() => openFile(p, f, i)})))});
 }
@@ -871,6 +898,95 @@ if (TR.length) {
     navigator.mediaSession.setActionHandler('nexttrack', () => loadTrack(ti + 1, true));
     navigator.mediaSession.setActionHandler('previoustrack', () => loadTrack(ti - 1, true));
   } catch (e) {}
+}
+
+/* ---------- desktop widgets ---------- */
+const W = C.widgets || {};
+if (W.show === false) $('#wdg').remove();
+else {
+  // clock: visitor's local time; long dark hand = minutes, short grey = hours, cyan dot = seconds
+  const tick = () => {
+    const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+    $('#hS').style.transform = `rotate(${s * 6}deg)`;
+    $('#hM').style.transform = `rotate(${m * 6}deg)`;
+    $('#hH').style.transform = `rotate(${h * 30}deg)`;
+    $('.clk').setAttribute('aria-label', 'Clock, ' + d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', hour12:true}));
+  };
+  // the seconds dot jumps back from 354° to 0° — skip the animation for that one step
+  const hS = $('#hS'); hS.style.transition = 'transform .25s ease-out';
+  setInterval(() => { if (new Date().getSeconds() === 0) { hS.style.transition = 'none'; requestAnimationFrame(() => hS.style.transition = 'transform .25s ease-out'); } tick(); }, 1000);
+  tick();
+
+  // calendar: current month, Monday first; weekends + holidays in red; today circled
+  const HOL = W.holidays || [];
+  let calKey = '';
+  const drawCal = () => {
+    const now = new Date(), y = now.getFullYear(), mo = now.getMonth(), key = `${y}-${mo}-${now.getDate()}`;
+    if (key === calKey) return; calKey = key;
+    $('#calM').textContent = now.toLocaleDateString('en-GB', {month:'long'});
+    const first = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+    let h = ['M','T','W','Th','F','Sa','Su'].map(d => `<b>${d}</b>`).join('') + '<span></span>'.repeat(first);
+    for (let d = 1; d <= days; d++) {
+      const col = (first + d - 1) % 7, md = `${String(mo + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const red = col >= 5 || HOL.includes(md), dd = String(d).padStart(2, '0');
+      h += d === now.getDate() ? `<span class="${red ? 'red' : ''}"><span class="today" aria-current="date">${dd}</span></span>` : `<span class="${red ? 'red' : ''}">${dd}</span>`;
+    }
+    $('#calG').innerHTML = h;
+  };
+  drawCal(); setInterval(drawCal, 60000);
+
+  // weather: Open-Meteo (free, no key). Last reading is remembered so the widget never sits empty.
+  const WX = Object.assign({city:'Bangalore', lat:12.97, lon:77.59, refreshMinutes:15}, W.weather || {});
+  const SUN = (cx, cy, r) => `<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5CB4C"/><stop offset="1" stop-color="#DCB74B"/></linearGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#wg)"/>`;
+  const CLOUD = (op = .6, dy = 0) => `<path transform="translate(0 ${dy})" d="M66 34c13.3 0 24 10.7 24 24 0 2.6-.4 5-1.1 7.3 3.5 1 6.1 4.3 6.1 8.2 0 4.7-3.8 8.5-8.5 8.5H8.5C3.8 82 0 78.2 0 73.5S3.8 65 8.5 65h7.6c-.7-1.7-1.1-3.5-1.1-5.5C15 51.5 21.5 45 29.5 45c5.7 0 10.6 3.3 13 8.1C44.8 42.2 54.4 34 66 34z" fill="#D9D9D9" fill-opacity="${op}"/>`;
+  const ICONS = {
+    clear: SUN(48, 42, 32),
+    night: `<path d="M58 10a32 32 0 1 0 28 46A28 28 0 0 1 58 10z" fill="#DCB74B"/>`,
+    partly: SUN(38, 29, 29) + CLOUD(),
+    cloudy: CLOUD(.55, -14) + CLOUD(.95),
+    rain: CLOUD(.95, -16) + `<path d="M28 74l-4 8M48 74l-4 8M68 74l-4 8" stroke="#5BA4D9" stroke-width="4" stroke-linecap="round"/>`,
+    storm: CLOUD(.95, -16) + `<path d="M50 62l-10 13h9l-6 11 15-16h-9l6-8z" fill="#F5CB4C" stroke="#000" stroke-width="1"/>`
+  };
+  const kind = (code, day) => code === 0 ? (day ? 'clear' : 'night') : code <= 2 ? (day ? 'partly' : 'cloudy') : code <= 48 ? 'cloudy' : code >= 95 ? 'storm' : code >= 51 ? 'rain' : 'cloudy';
+  const LABEL = {clear:'Clear', night:'Clear night', partly:'Partly cloudy', cloudy:'Cloudy', rain:'Rain', storm:'Thunderstorm'};
+  const paintWx = w => {
+    const k = kind(w.code, w.day);
+    $('#wxIcon').innerHTML = ICONS[k];
+    const city = w.city || WX.city;
+    $('#wxText').textContent = `${Math.round(w.temp)}° ${city}`;
+    $('#wx').title = `${LABEL[k]}, ${Math.round(w.temp)}°C in ${city}`;
+  };
+  $('#wxIcon').innerHTML = ICONS.partly; $('#wxText').textContent = `— ${WX.city}`;
+  try { const c = JSON.parse(localStorage.getItem('os-wx') || 'null'); if (c) paintWx(c); } catch (e) {}
+  const save = w => { paintWx(w); try { localStorage.setItem('os-wx', JSON.stringify(w)); } catch (e) {} };
+  const getWx = async () => {
+    // 1st choice: the site's own /api/weather (visitor's city, via Cloudflare). 2nd: the default city directly.
+    if (WX.visitorLocation !== false) try {
+      const r = await fetch('/api/weather', {cache:'no-store'});
+      if (r.ok) { const j = await r.json(); if (typeof j.temp === 'number') return save({temp:j.temp, code:j.code, day:j.day, city:j.city, at:Date.now()}); }
+    } catch (e) {}
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WX.lat}&longitude=${WX.lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+      const j = await r.json(), cur = j.current;
+      save({temp:cur.temperature_2m, code:cur.weather_code, day:!!cur.is_day, city:WX.city, at:Date.now()});
+    } catch (e) { /* offline or blocked: keep the last reading */ }
+  };
+  getWx(); setInterval(getWx, WX.refreshMinutes * 60000);
+
+  // soften the widgets (and make them unclickable) while any open window overlaps them
+  const wdg = $('#wdg'); let queued = false;
+  const focusCheck = () => {
+    queued = false;
+    const a = wdg.getBoundingClientRect();
+    const covered = [...desk.querySelectorAll('.win:not(.min):not(.closing)')].some(w => {
+      const b = w.getBoundingClientRect();
+      return b.left < a.right && b.right > a.left && b.top < a.bottom && b.bottom > a.top;
+    });
+    wdg.classList.toggle('dim', covered);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(focusCheck); } };
+  new MutationObserver(queue).observe(desk, {subtree:true, childList:true, attributes:true, attributeFilter:['style','class']});
+  addEventListener('resize', queue); queue();
 }
 
 /* ---------- first screen: same arrangement as the Figma frame ---------- */

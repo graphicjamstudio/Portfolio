@@ -33,6 +33,16 @@ window.PORTFOLIO = {
     email: "joepeter08@gmail.com"
   },
 
+  // Desktop widgets (top right): live clock, weather and calendar. show: false hides them.
+  // weather: shows the visitor's own city (worked out by Cloudflare, no pop-up). The city below is the
+  // fallback, used when that isn't available. visitorLocation: false = always use the city below.
+  // holidays are "MM-DD" dates shown in red.
+  widgets: {
+    show: true,
+    weather: { visitorLocation: true, city: "Bangalore", lat: 12.97, lon: 77.59, refreshMinutes: 15 },
+    holidays: ["01-01", "01-26", "08-15", "10-02", "12-25"]
+  },
+
   // Size of the whole interface.
   // "fit" = scales like your 1440×900 Figma frame on any screen. Or a number: 1 = 100%, 0.95 = 95%.
   scale: "fit",
