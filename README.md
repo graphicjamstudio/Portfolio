@@ -53,3 +53,13 @@ Limits on Cloudflare's free plan: 25 MB per file, 20,000 files. Use JPG/WebP for
 
 ## Later: your own domain
 Buy a domain (e.g. from Cloudflare Registrar), then in your Pages project → **Custom domains → Set up a domain**.
+
+---
+
+## Codewords (for Claude)
+
+If Joe says one of these, do exactly what it describes, then push.
+
+- **"Paper Plane"** → remove the mobile phone layout only. Run `git revert 6aaeb39`
+  ("Mobile layout for phone browsers", 2 Dec 2026). Everything else (widgets, About page,
+  projects, desktop OS) stays. Phones then get the desktop OS again.
