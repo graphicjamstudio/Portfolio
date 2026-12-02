@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Phone layout only in mobile phone browsers — narrow desktop windows keep the desktop OS.
+  try {
+    const ua = navigator.userAgent, small = Math.min(screen.width, screen.height) < 700;
+    const touch = matchMedia('(hover:none) and (pointer:coarse)').matches;
+    if (/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile) || (touch && small))
+      document.documentElement.classList.add('phone');
+  } catch (e) {}
+</script>
 <title>Silas Joe Peter — Portfolio OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +161,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wdg.dim{filter:blur(2.5px) saturate(.85);opacity:.7}
 .wdg.dim,.wdg.dim>*{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.wdg{transition:none}}
-@media (max-width:700px){.wdg{display:none}}
+html.phone .wdg{display:none}
 /* window contents */
 .grid{display:flex;flex-wrap:wrap;gap:30px 22px;padding:40px 44px;align-content:flex-start}
 .txt{background:#fff;padding:34px 18px 40px;font-size:16px;line-height:1.2;color:var(--text);user-select:text;-webkit-user-select:text;max-width:68ch}
@@ -179,7 +188,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gal button:hover img,.gal button:focus-visible img{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #000}
 .gal span{font-size:13px;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container (min-width:720px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:260px minmax(0,1fr)}}
-@container (max-width:430px){.hero{grid-template-columns:1fr;align-items:start}.hero img{max-width:240px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:430px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:300px){.hero{grid-template-columns:1fr}.hero img{max-width:200px}}
 /* photo viewer */
 .pv{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#1c1c1c}
 .pv .stage{display:grid;place-items:center;min-height:0;padding:14px}
@@ -252,15 +262,65 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pl button:hover{background:rgba(0,0,0,.05)}
 .pl small{margin-left:auto;opacity:.6}
 
-@media (max-width:700px){
-  .mpp{position:fixed;top:48px;right:8px;left:auto}
-  #date{display:none}
-  .bar{padding:0 12px}.me{font-size:17px}.bar .r{font-size:16px;gap:6px}.pc{left:8px}
-  .tt{font-size:17px}
-  .dicons{left:10px;top:20px;gap:20px}
-  .grid{padding:24px;gap:24px 16px}
-  .now{display:none}
-}
+/* ---------- mobile layout (phones, under 700px wide) ---------- */
+.mob,.goback,.di .lbl,.shelf-m{display:none}
+/* phone browsers only (html.phone is set in <head>) */
+html.phone .mpp{position:fixed;top:48px;right:8px;left:auto}
+html.phone #date,
+html.phone .mute,
+html.phone .now{display:none}
+html.phone .bar{height:48px;padding:0 16px 0 14px}
+html.phone .me{font-size:20px}
+html.phone .bar .r{font-size:20px}
+html.phone .pc{left:8px;top:58px}
+html.phone .desk{top:48px}
+/* desktop: app icons row, then Projects + About */
+html.phone .dicons{left:6px;right:6px;top:32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:22px 0}
+html.phone .mob{display:flex}
+html.phone .ic{width:74px;gap:6px}
+html.phone .ic .g{width:60px;height:60px}
+html.phone .ic .g img{width:60px;height:60px}
+html.phone .ic .l{background:none;border:0;padding:0;font-size:13px;max-width:74px;white-space:normal;text-align:center;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html.phone .ic.sel .l{background:none;color:var(--blue)}
+/* windows: full width, rounded, no dragging or resizing */
+html.phone .win{border-radius:12px;overflow:hidden}
+html.phone .tb{height:44px;cursor:default;padding:0 10px 0 18px}
+html.phone .tt{font-size:20px}
+html.phone .tic,
+html.phone .rz,
+html.phone .pg,
+html.phone .wbtns .mn{display:none}
+html.phone .win:not(.viewer) .wbtns .mx{display:none}
+html.phone .wbtns button{width:34px;height:34px}
+html.phone .act span{display:none}
+html.phone .act{padding:0 7px}
+html.phone .wb{position:relative}
+/* scrollbar: just the orange pill */
+html.phone .sb{width:22px;border-left:0;background:transparent;position:absolute;right:4px;top:0;bottom:0;pointer-events:none}
+html.phone .sb button{display:none}
+html.phone .trk{padding:12px 0;pointer-events:auto}
+html.phone .th{left:5px;top:12px}
+html.phone .grid{padding:28px 22px;gap:26px 14px}
+html.phone .goback{display:flex;align-items:center;gap:8px;position:absolute;right:30px;bottom:20px;font-size:17px;color:#000;text-decoration:underline;text-underline-offset:3px;z-index:2}
+/* shelf with Projects / About Me / Resume */
+html.phone .dock{left:16px;right:16px;width:auto;bottom:20px;height:124px;transform:none}
+html.phone .shelf{display:none}
+html.phone .shelf-m{display:block;position:absolute;left:0;bottom:0;width:100%;height:72px}
+html.phone .drow{gap:4px;height:auto;top:5px;align-items:flex-start}
+html.phone .di.tool,
+html.phone .sep,
+html.phone .mins{display:none}
+html.phone .di{width:84px;height:auto;display:flex;flex-direction:column;align-items:center;gap:3px}
+html.phone .di img{width:72px;height:72px}
+html.phone .di .tip{display:none}
+html.phone .di .lbl{display:block;font-size:16px;font-weight:500;color:#000;white-space:nowrap}
+html.phone .di:hover,
+html.phone .di:focus-visible{transform:none}
+/* about: photo beside the name, like the design */
+html.phone .hero{grid-template-columns:118px minmax(0,1fr);align-items:center;gap:18px;padding:20px 22px 4px}
+html.phone .hero img{box-shadow:none}
+html.phone .hero h2{font-size:24px;font-weight:500}
+html.phone .facts li{font-size:12px}
 @media (prefers-reduced-motion:reduce){.win,.win.closing{animation:none}.di,.ic .g{transition:none}}
 </style>
 </head>
@@ -327,6 +387,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <path d="M38 1.5H794L830.5 38.5H1.5Z" fill="#ebe1d8" stroke="#000" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
     <path d="M1.5 38.5H830.5V58.5H1.5Z" fill="#d9cdc1" stroke="#000" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   </svg>
+  <svg class="shelf-m" viewBox="0 0 361 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M30 1.5H331L359.5 55H1.5Z" fill="#ebe1d8" stroke="#000" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="M1.5 55H359.5V70.5H1.5Z" fill="#d9cdc1" stroke="#000" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </svg>
   <div class="drow" id="drow"></div>
 </nav>
 
@@ -338,10 +402,11 @@ const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const coarse = matchMedia('(pointer:coarse)').matches;
+const PHONE = document.documentElement.classList.contains('phone');   // phone browser → mobile layout
 // Whole-interface scale. "fit" sizes the OS like the 1440×900 Figma frame on any screen.
 let Z = 1;
 const fitScale = () => {
-  Z = innerWidth < 700 ? 1
+  Z = PHONE ? 1
     : (C.scale === 'fit' || !C.scale) ? Math.max(0.6, Math.min(innerWidth / 1440, innerHeight / 900))
     : +C.scale;
   document.body.style.zoom = Z;
@@ -502,8 +567,11 @@ const LAYOUT = { // default spots taken from the Figma frame (1440 wide)
   dialog:   {x:600, y:110, w:400, h:500}
 };
 function place(spec) {
-  const W = desk.clientWidth, H = desk.clientHeight - (W < 700 ? 90 : 140);
-  if (W < 700) return {x:8, y:10 + (cascade++ % 4) * 14, w:W - 16, h:Math.min(spec.h, H - 10)};
+  const W = desk.clientWidth, H = desk.clientHeight - (PHONE ? 90 : 140);
+  if (PHONE) {
+    const d = spec.depth ? 1 : 0, x = 8 + d * 8, y = 31 + d * 73;
+    return {x, y, w:W - 2 * x, h:Math.max(220, Math.min(455, desk.clientHeight - y - (d ? 70 : 140)))};
+  }
   const base = LAYOUT[spec.slot];
   const w = Math.min(spec.w, W - 24), h = Math.min(spec.h, H - 16);
   let x, y;
@@ -530,6 +598,7 @@ function openWin(id, spec) {
   const xBtn = `<button class="x" type="button" aria-label="Close">${ICON.x}</button>`;
   const ctl = spec.noGrip ? xBtn : `<button class="mn" type="button" aria-label="Minimize">${ICON.min}</button><button class="mx" type="button" aria-label="Maximize">${ICON.max}</button>${xBtn}`;
   if (spec.bare) el.classList.add('bare');
+  if (spec.viewer) el.classList.add('viewer');
   el.innerHTML = (spec.bare ? xBtn : `<header class="tb" style="background:${spec.color}">${spec.icon ? `<span class="tic">${spec.icon}</span>` : ''}<span class="tt"></span><span class="pg"></span><span class="acts"></span><span class="wbtns">${ctl}</span></header>`)
     + `<div class="wb ${spec.white ? 'white' : ''} ${spec.dark ? 'dark' : ''}"><div class="sc" tabindex="0"></div></div>`;
   if (!spec.bare) $('.tt', el).textContent = spec.title;
@@ -608,6 +677,7 @@ function restoreWin(el) {
 function drag(handle, el, fn) {
   handle.addEventListener('pointerdown', e => {
     if (e.target.closest('button,a,input,textarea,label') || e.button > 0) return;
+    if (PHONE && !handle.classList.contains('th')) return;
     e.preventDefault(); handle.setPointerCapture(e.pointerId);
     const o = {x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight}, x0 = e.clientX, y0 = e.clientY;
     const mv = ev => fn((ev.clientX - x0) / Z, (ev.clientY - y0) / Z, o, ev);
@@ -661,7 +731,7 @@ function showPhoto(el, i) {
 function openPhoto(i) {
   const ex = wins.get('photo');
   if (ex) { showPhoto(ex, i); if (ex.classList.contains('min')) restoreWin(ex); else focusWin(ex); return; }
-  const el = openWin('photo', {slot:'photo', title:'Photo', icon:ICON.img, color:'#ebe1d8', w:560, h:640, dark:true, noScroll:true,
+  const el = openWin('photo', {slot:'photo', depth:1, viewer:true, title:'Photo', icon:ICON.img, color:'#ebe1d8', w:560, h:640, dark:true, noScroll:true,
     render: sc => {
       const v = document.createElement('div'); v.className = 'pv';
       v.innerHTML = `<div class="stage"><img alt=""></div><button class="nav prev" type="button" aria-label="Previous photo">${PREV}</button><button class="nav next" type="button" aria-label="Next photo">${NEXT}</button><div class="cap"><span></span><span></span></div>`;
@@ -730,7 +800,7 @@ const openAbout = () => openWin('about', {slot:'about', title:C.about.title, ico
   render: sc => C.about.photos || C.about.photo ? aboutBody(sc, C.about) : textBody(sc, C.about.body)});
 const DL_ICON = `<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1.5v9M3 7l4 4 4-4" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 14.5h11" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const R = C.resume || {title:'Resume.pdf', pages:[]};
-const openResume = () => openWin('resume', {slot:'resume', title:R.title || 'Resume.pdf', icon:ICON.pdf, color:'#ff8a7a', w:R.width || 600, h:R.height || 680,
+const openResume = () => openWin('resume', {slot:'resume', viewer:true, title:R.title || 'Resume.pdf', icon:ICON.pdf, color:'#ff8a7a', w:R.width || 600, h:R.height || 680,
   actions: R.file ? [{label:'Download resume', html:`${DL_ICON}<span>Download</span>`, onClick: openDownload}] : [],
   render:(sc, el) => pdfBody(sc, el, {name:R.title, pages:R.pages || []}, C.owner)});
 
@@ -740,7 +810,7 @@ function startDownload() {
   document.body.appendChild(a); a.click(); a.remove();
 }
 function openDownload() {
-  openWin('dl', {slot:'dialog', title:'Download resume', icon:ICON.pdf, color:'#fcb743', w:400, h:500, white:true, noGrip:true, noScroll: desk.clientWidth >= 700,
+  openWin('dl', {slot:'dialog', depth:1, title:'Download resume', icon:ICON.pdf, color:'#fcb743', w:400, h:500, white:true, noGrip:true, noScroll: !PHONE,
     render: sc => {
       const f = document.createElement('form'); f.className = 'dl'; f.noValidate = true;
       f.innerHTML = `<h3>Before you grab it…</h3>
@@ -774,21 +844,27 @@ const openProjects = () => openWin('projects', {slot:'projects', title:'Projects
   render: sc => gridBody(sc, C.projects.map(p => ({icon:ICON.folder, label:p.name, open:() => openProject(p)})))});
 function openProject(p) {
   const id = 'p-' + slug(p.name);
-  openWin(id, {cascade:true, title:p.name, icon:ICON.folder, color:'#9999ff', w:620, h:400,
+  const el = openWin(id, {cascade:true, title:p.name, icon:ICON.folder, color:PHONE ? '#2091bf' : '#9999ff', w:620, h:400,
     render: sc => gridBody(sc, p.files.map((f, i) => ({icon:fileIcon(f.type), label:f.name, open:() => openFile(p, f, i)})))});
+  if (!$('.goback', el)) {   // phones: "← Go Back" returns to the Projects folder
+    const g = document.createElement('button'); g.type = 'button'; g.className = 'goback';
+    g.innerHTML = `<svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M21 6H2M7 1L2 6l5 5" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Go Back`;
+    g.addEventListener('click', () => { closeWin(id); openProjects(); });
+    $('.wb', el).appendChild(g);
+  }
 }
 function openFile(p, f, i) {
   const id = `f-${slug(p.name)}-${i}`, title = f.title || `${p.name} — ${f.name}`;
   const icon = fileIcon(f.type);
-  if (f.type === 'video') return openWin(id, {slot:'viewer', cascade:true, title, icon, color:f.color || '#ebe1d8', w:f.width || 860, h:f.height || 531, dark:true, noScroll:true,
+  if (f.type === 'video') return openWin(id, {slot:'viewer', cascade:true, depth:1, viewer:true, title, icon, color:f.color || '#ebe1d8', w:f.width || 860, h:f.height || 531, dark:true, noScroll:true,
     render: sc => { const v = document.createElement('video'); v.className = 'vid'; v.src = f.src; if (f.poster) v.poster = f.poster;
       Object.assign(v, {controls:true, loop:true, muted:true, autoplay:true, playsInline:true}); v.setAttribute('playsinline', ''); v.preload = 'auto'; sc.appendChild(v); }});
-  if (f.type === 'doc') return openWin(id, {cascade:true, title, icon, color:f.color || '#fcb743', w:f.width || 420, h:f.height || 480, white:true, render: sc => textBody(sc, f.body)});
-  if (f.type === 'pdf') return openWin(id, {slot:'viewer', cascade:true, title, icon, color:f.color || '#ff8a7a', w:f.width || 760, h:f.height || 560, render:(sc, el) => pdfBody(sc, el, f, p.name)});
-  return openWin(id, {slot:'viewer', title, icon, color:f.color || '#ebe1d8', w:f.width || 730, h:f.height || 500, white:true, render: sc => scrollBody(sc, f, p.name)});
+  if (f.type === 'doc') return openWin(id, {cascade:true, depth:1, title, icon, color:f.color || '#fcb743', w:f.width || 420, h:f.height || 480, white:true, render: sc => textBody(sc, f.body)});
+  if (f.type === 'pdf') return openWin(id, {slot:'viewer', cascade:true, depth:1, viewer:true, title, icon, color:f.color || '#ff8a7a', w:f.width || 760, h:f.height || 560, render:(sc, el) => pdfBody(sc, el, f, p.name)});
+  return openWin(id, {slot:'viewer', depth:1, viewer:true, title, icon, color:f.color || '#ebe1d8', w:f.width || 730, h:f.height || 500, white:true, render: sc => scrollBody(sc, f, p.name)});
 }
 // Software splash screen: icon panel + what the app does + a skill meter that fills like a loading bar
-const openTool = t => openWin('t-' + slug(t.name), {slot:'splash', title:t.name, color:t.bg, w:560, h:300, white:true, bare:true, noGrip:true, noScroll: desk.clientWidth >= 700,
+const openTool = t => openWin('t-' + slug(t.name), {slot:'splash', title:t.name, color:t.bg, w:560, h:300, white:true, bare:true, noGrip:true, noScroll: !PHONE,
   render: sc => {
     const lv = Math.max(0, Math.min(100, +t.level || 0));
     const d = document.createElement('div'); d.className = 'spl';
@@ -813,23 +889,24 @@ const openTool = t => openWin('t-' + slug(t.name), {slot:'splash', title:t.name,
 
 /* ---------- desktop + dock ---------- */
 const di = $('#dicons');
+(C.tools || []).forEach(t => { const b = makeIcon(t.icon ? svgImg(esc(t.icon), 60, 60) : ICON.doc, t.name, () => openTool(t)); b.classList.add('mob'); di.appendChild(b); });
 di.appendChild(makeIcon(ICON.folder, 'Projects', openProjects));
 di.appendChild(makeIcon(ICON.doc, 'About Info', openAbout));
 
 const drow = $('#drow');
-const dockBtn = (inner, tip, fn) => {
-  const b = document.createElement('button'); b.className = 'di'; b.type = 'button'; b.setAttribute('aria-label', tip);
-  b.innerHTML = inner + `<span class="tip"></span>`; $('.tip', b).textContent = tip;
+const dockBtn = (inner, tip, fn, short, cls) => {
+  const b = document.createElement('button'); b.className = 'di' + (cls ? ' ' + cls : ''); b.type = 'button'; b.setAttribute('aria-label', tip);
+  b.innerHTML = inner + `<span class="tip"></span><span class="lbl"></span>`; $('.tip', b).textContent = tip; $('.lbl', b).textContent = short || tip;
   b.addEventListener('click', () => { play('open'); fn(); });
   drow.appendChild(b);
 };
-(C.tools || []).forEach(t => dockBtn(t.icon ? svgImg(esc(t.icon), 60, 60) : `<span class="tile" style="background:${esc(t.bg)};color:${esc(t.fg)}">${esc(t.label)}</span>`, t.name, () => openTool(t)));
+(C.tools || []).forEach(t => dockBtn(t.icon ? svgImg(esc(t.icon), 60, 60) : `<span class="tile" style="background:${esc(t.bg)};color:${esc(t.fg)}">${esc(t.label)}</span>`, t.name, () => openTool(t), t.name, 'tool'));
 const sep = document.createElement('span'); sep.className = 'sep';
 sep.innerHTML = `<svg width="12" height="66" viewBox="0 0 12 66"><path d="M4 30l4 34" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>`;
 drow.appendChild(sep);
-dockBtn(ICON.folder, 'Projects', openProjects);
-dockBtn(ICON.doc, 'About Info', openAbout);
-dockBtn(ICON.pdf, (C.resume && C.resume.title) || 'Resume.pdf', openResume);
+dockBtn(ICON.folder, 'Projects', openProjects, 'Projects');
+dockBtn(ICON.doc, 'About Info', openAbout, 'About Me');
+dockBtn(ICON.pdf, (C.resume && C.resume.title) || 'Resume.pdf', openResume, 'Resume');
 const sep2 = sep.cloneNode(true); const mins = document.createElement('span'); mins.className = 'mins'; mins.id = 'mins';
 drow.appendChild(sep2); drow.appendChild(mins);   // minimized windows land here
 
@@ -991,7 +1068,8 @@ else {
 
 /* ---------- first screen: same arrangement as the Figma frame ---------- */
 const deep = C.projects.find(p => slug(p.name) === location.hash.slice(1));
-if (innerWidth >= 700) {
+if (PHONE) openAbout();   // phones land on About, as in the mobile design
+else {
   openProjects(); setTimeout(openAbout, 120);
   // also open the window marked `openOnStart` (HCCB website in the Figma frame)
   C.projects.forEach(p => p.files.forEach((f, i) => { if (f.openOnStart) setTimeout(() => openFile(p, f, i), 240); }));
