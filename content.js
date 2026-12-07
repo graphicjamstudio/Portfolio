@@ -123,7 +123,7 @@ window.PORTFOLIO = {
     {
       name: "Fable",
       files: [
-        { type: "doc", name: "About the project.txt", width: 440, height: 470, body: [
+        { type: "doc", name: "About project.txt", width: 440, height: 470, body: [
           "# Fable by the Sea",
           "Landing page for a new premium skincare brand launching with one product, a retinol serum, and no website yet.",
           ["Role: UI/UX Designer", "Year: 2024 · 1 week", "Tools: Figma, Photoshop"],
@@ -145,7 +145,7 @@ window.PORTFOLIO = {
     {
       name: "ARCON",
       files: [
-        { type: "doc", name: "About the project.txt", width: 460, height: 540, body: [
+        { type: "doc", name: "About project.txt", width: 460, height: 540, body: [
           "# ARCON",
           "Website revamp for a digital security company that provides Privileged Access Management (PAM) and IT risk-control and compliance products.",
           ["Client: ARCON Net", "Industry: Digital security", "Year: 2025", "Tools: Figma, Illustrator, After Effects"],
@@ -166,7 +166,7 @@ window.PORTFOLIO = {
     {
       name: "Render",
       files: [
-        { type: "doc", name: "About the project.txt", width: 460, height: 560, body: [
+        { type: "doc", name: "About project.txt", width: 460, height: 560, body: [
           "# Render Clinic",
           "Website redesign for one of Chennai's leading dermatology and aesthetic clinics. Trusted offline for evidence-based care and advanced laser treatments, its website didn't reflect that premium standing.",
           ["Role: UI/UX Designer", "Duration: 120 hours", "Tools: Figma, Photoshop, Illustrator"],
@@ -198,7 +198,7 @@ window.PORTFOLIO = {
     {
       name: "HCCB",
       files: [
-        { type: "doc", name: "About the project.txt", body: ["Project description goes here."] },
+        { type: "doc", name: "About project.txt", body: ["Project description goes here."] },
         { type: "scroll", name: "Website design", title: "HCCB Beverages Website", image: "assets/hccb/website.jpg" }
       ]
     }
