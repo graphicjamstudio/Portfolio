@@ -224,7 +224,15 @@ window.PORTFOLIO = {
     {
       name: "HCCB",
       files: [
-        { type: "doc", name: "About project.txt", body: ["Project description goes here."] },
+        { type: "doc", name: "About project.txt", width: 460, height: 560, body: [
+          "# HCCB",
+          "A refresh of the Products page for Hindustan Coca-Cola Beverages (HCCB), showcasing the full range of brands under the company, including Coca-Cola, Sprite and Maaza.",
+          ["Role: UI/UX Designer", "Year: Early 2023", "Timeline: About 1 week (research 3–4 days, design 3–4 days)", "Tools: Figma, Photoshop"],
+          "# The process",
+          "The first half of the project was spent on research and gathering ideas, followed by the design of the page itself. I also edited and prepared the product imagery myself in Photoshop.",
+          "# Exploring AI imagery",
+          "The project coincided with the early rollout of AI image generation. We experimented with generated concepts and used them in client discussions to show how different imagery directions could look on the page."
+        ]},
         { type: "scroll", name: "Website design", title: "HCCB Beverages Website", image: "assets/hccb/website.jpg" }
       ]
     }
