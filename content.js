@@ -216,7 +216,9 @@ window.PORTFOLIO = {
           "assets/render-clinic/case-5.jpg",
           "assets/render-clinic/case-6.jpg",
           "assets/render-clinic/case-7.jpg"
-        ]}
+        ]},
+        { type: "scroll", name: "Desktop design", title: "Render — Desktop design", image: "assets/render-clinic/desktop.jpg" },
+        { type: "scroll", name: "Mobile design", title: "Render — Mobile design", image: "assets/render-clinic/mobile.jpg", width: 420, height: 680 }
       ]
     },
     {
