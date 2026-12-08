@@ -145,14 +145,18 @@ window.PORTFOLIO = {
     {
       name: "Centre for Sight",
       files: [
-        { type: "doc", name: "About project.txt", width: 440, height: 500, body: [
+        { type: "doc", name: "About project.txt", width: 460, height: 600, body: [
           "# Centre for Sight",
-          "Website redesign for one of India's leading eye-care networks, with 80+ centres across 30+ cities.",
-          ["Scope: UX research, UI design", "Platform: Mobile first (89.4% of visitors are on mobile)", "Font: Inter"],
+          "A website redesign proposal for one of India's leading eye-care networks, with more than 80 centres across 30 cities.",
+          ["Type: Pitch design", "Role: Design lead", "Scope: UX research, UI design", "Platform: Mobile first (89.4% of visitors use mobile)"],
+          "# My role",
+          "I led the design process from research through to the final screens, supported by my manager, who contributed guidance on the information structure. The design was refined through several rounds of internal review.",
           "# The problem",
-          "The site felt outdated and cluttered, and patients couldn't land on the information they came for: an 81% bounce rate and 0.30% call-back conversion.",
+          "The existing website appeared outdated and cluttered, and patients struggled to find the information they needed. This was reflected in an 81% bounce rate and a 0.30% call-back conversion rate.",
           "# The solution",
-          "A cleaner, structured flow tailored to each patient: easier to navigate, with clear breathing space and booking always in reach."
+          "A cleaner, structured experience tailored to patients' needs, with simpler navigation, generous spacing and a clear path to booking an appointment.",
+          "# Key learnings",
+          "The iterative review process strengthened my approach to structuring information for diverse user groups, and to presenting and justifying design decisions to stakeholders."
         ]},
         // Case study exported as 15 sections. `seamless` stacks them with no gaps.
         { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
