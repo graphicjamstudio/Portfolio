@@ -143,6 +143,26 @@ window.PORTFOLIO = {
       ]
     },
     {
+      name: "Centre for Sight",
+      files: [
+        { type: "doc", name: "About project.txt", width: 440, height: 500, body: [
+          "# Centre for Sight",
+          "Website redesign for one of India's leading eye-care networks, with 80+ centres across 30+ cities.",
+          ["Scope: UX research, UI design", "Platform: Mobile first (89.4% of visitors are on mobile)", "Font: Inter"],
+          "# The problem",
+          "The site felt outdated and cluttered, and patients couldn't land on the information they came for: an 81% bounce rate and 0.30% call-back conversion.",
+          "# The solution",
+          "A cleaner, structured flow tailored to each patient: easier to navigate, with clear breathing space and booking always in reach."
+        ]},
+        // Case study exported as 15 sections. `seamless` stacks them with no gaps.
+        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
+          "assets/cfs/case-1.jpg", "assets/cfs/case-2.jpg", "assets/cfs/case-3.jpg", "assets/cfs/case-4.jpg", "assets/cfs/case-5.jpg", "assets/cfs/case-6.jpg", "assets/cfs/case-7.jpg", "assets/cfs/case-8.jpg", "assets/cfs/case-9.jpg", "assets/cfs/case-10.jpg", "assets/cfs/case-11.jpg", "assets/cfs/case-12.jpg", "assets/cfs/case-13.jpg", "assets/cfs/case-14.jpg", "assets/cfs/case-15.jpg"
+        ]},
+        { type: "scroll", name: "Desktop design", title: "Centre for Sight — Desktop design", image: "assets/cfs/desktop.jpg" },
+        { type: "scroll", name: "Mobile design", title: "Centre for Sight — Mobile design", image: "assets/cfs/mobile.jpg", width: 420, height: 680 }
+      ]
+    },
+    {
       name: "ARCON",
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 540, body: [
