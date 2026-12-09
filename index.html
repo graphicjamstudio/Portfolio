@@ -164,6 +164,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 html.phone .wdg{display:none}
 /* window contents */
 .grid{display:flex;flex-wrap:wrap;gap:30px 32px;padding:40px 36px;align-content:flex-start}
+.pgh{display:flex;align-items:center;gap:26px;padding:30px 44px 0;font-size:18px}
+.pgh i{flex:1;max-width:560px;border-top:1.5px dotted #000;margin-top:2px}
+.grid.pgrid{padding-top:26px;padding-bottom:22px}
 .txt{background:#fff;padding:34px 18px 40px;font-size:16px;line-height:1.2;color:var(--text);user-select:text;-webkit-user-select:text;max-width:68ch}
 .txt p{margin:0 0 1.2em}
 .txt h3{font-size:16px;font-weight:700;margin:1.6em 0 .5em;color:#000;display:inline-block;background:var(--gold);border:1.5px solid #000;border-radius:3px;padding:1px 7px}
@@ -301,6 +304,8 @@ html.phone .sb button{display:none}
 html.phone .trk{padding:12px 0;pointer-events:auto}
 html.phone .th{left:5px;top:12px}
 html.phone .grid{padding:28px 22px;gap:26px 14px}
+html.phone .pgh{padding:24px 22px 0;gap:16px;font-size:16px}
+html.phone .grid.pgrid{padding-top:20px;padding-bottom:12px}
 html.phone .goback{display:flex;align-items:center;gap:8px;position:absolute;right:30px;bottom:20px;font-size:17px;color:#000;text-decoration:underline;text-underline-offset:3px;z-index:2}
 /* shelf with Projects / About Me / Resume */
 html.phone .dock{left:16px;right:16px;width:auto;bottom:20px;height:124px;transform:none}
@@ -841,7 +846,16 @@ function openDownload() {
     }});
 }
 const openProjects = () => openWin('projects', {slot:'projects', title:'Projects', icon:ICON.folder, color:'#2091bf', w:866, h:520,
-  render: sc => gridBody(sc, C.projects.map(p => ({icon:ICON.folder, label:p.name, open:() => openProject(p)})))});
+  render: sc => {
+    const groups = C.projectGroups || [{id:'older', label:''}];
+    groups.forEach((gr, gi) => {
+      const list = C.projects.filter(p => (p.group || 'older') === gr.id || (gi === 0 && !groups.some(x => x.id === (p.group || 'older'))));
+      if (!list.length) return;                       // empty sections stay hidden
+      if (gr.label) { const h = document.createElement('div'); h.className = 'pgh'; h.innerHTML = `<span>${gr.label}</span><i></i>`; sc.appendChild(h); }
+      gridBody(sc, list.map(p => ({icon:ICON.folder, label:p.name, open:() => openProject(p)})));
+      sc.lastChild.classList.add('pgrid');
+    });
+  }});
 function openProject(p) {
   const id = 'p-' + slug(p.name);
   const el = openWin(id, {cascade:true, title:p.name, icon:ICON.folder, color:PHONE ? '#2091bf' : '#9999ff', w:620, h:400,

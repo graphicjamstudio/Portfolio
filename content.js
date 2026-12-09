@@ -119,9 +119,18 @@ window.PORTFOLIO = {
       about: "Free, open-source 3D software for modelling, lighting, animation and rendering. I'm learning it for product renders and 3D motion." }
   ],
 
+  // Sections in the Projects window, top to bottom. A section with no projects is hidden.
+  // To move a project, change its `group` below.
+  projectGroups: [
+    { id: "recent", label: "Recent" },
+    { id: "older", label: "Older" },
+    { id: "way older", label: "Way older" }
+  ],
+
   projects: [
     {
       name: "Fable",
+      group: "older",   // "recent", "older" or "way older"
       files: [
         { type: "doc", name: "About project.txt", width: 440, height: 470, body: [
           "# Fable by the Sea",
@@ -144,6 +153,7 @@ window.PORTFOLIO = {
     },
     {
       name: "Centre for Sight",
+      group: "older",   // "recent", "older" or "way older"
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 600, body: [
           "# Centre for Sight",
@@ -168,6 +178,7 @@ window.PORTFOLIO = {
     },
     {
       name: "ARCON",
+      group: "older",   // "recent", "older" or "way older"
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 540, body: [
           "# ARCON",
@@ -189,6 +200,7 @@ window.PORTFOLIO = {
     },
     {
       name: "Render",
+      group: "recent",   // "recent", "older" or "way older"
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 560, body: [
           "# Render Clinic",
@@ -223,6 +235,7 @@ window.PORTFOLIO = {
     },
     {
       name: "HCCB",
+      group: "older",   // "recent", "older" or "way older"
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 560, body: [
           "# HCCB",
