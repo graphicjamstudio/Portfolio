@@ -148,78 +148,7 @@ window.PORTFOLIO = {
           "assets/brwn/case-1.jpg", "assets/brwn/case-2.jpg", "assets/brwn/case-3.jpg", "assets/brwn/case-4.jpg", "assets/brwn/case-5.jpg", "assets/brwn/case-6.jpg", "assets/brwn/case-7.jpg", "assets/brwn/case-8.jpg", "assets/brwn/case-9.jpg", "assets/brwn/case-10.jpg", "assets/brwn/case-11.jpg", "assets/brwn/case-12.jpg", "assets/brwn/case-13.jpg", "assets/brwn/case-14.jpg", "assets/brwn/case-15.jpg", "assets/brwn/case-16.jpg", "assets/brwn/case-17.jpg"
         ]},
         { type: "scroll", name: "Homepage design", title: "BRWN Factor — Homepage", image: "assets/brwn/homepage.jpg" },
-        { type: "scroll", name: "Our Story design", title: "BRWN Factor — Our Story", image: "assets/brwn/our-story.jpg" },
-        { type: "scroll", name: "Mobile design", title: "BRWN Factor — Mobile", image: "assets/brwn/mobile.jpg", width: 420, height: 680 }
-      ]
-    },
-    {
-      name: "Fable",
-      group: "older",   // "recent", "older" or "way older"
-      files: [
-        { type: "doc", name: "About project.txt", width: 440, height: 470, body: [
-          "# Fable by the Sea",
-          "Landing page for a new premium skincare brand launching with one product, a retinol serum, and no website yet.",
-          ["Role: UI/UX Designer", "Year: 2024 · 1 week", "Tools: Figma, Photoshop"],
-          "# The goal",
-          "Introduce the brand and tell one product's story, its features, ingredients and USPs, in a calm, premium way.",
-          "# Outcome",
-          "The client liked the flow and took the design. It hasn't been built yet."
-        ]},
-        // Case study exported as 8 sections. `seamless` stacks them with no gaps.
-        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
-          "assets/fable/case-1.jpg", "assets/fable/case-2.jpg", "assets/fable/case-3.jpg", "assets/fable/case-4.jpg",
-          "assets/fable/case-5.jpg", "assets/fable/case-6.jpg", "assets/fable/case-7.jpg", "assets/fable/case-8.jpg"
-        ]},
-        { type: "scroll", name: "Landing page", title: "Fable by the Sea — Landing page", image: "assets/fable/homepage.jpg" },
-        // type "video": plays inside the window (muted, looping, with controls). poster = still shown while loading.
-        { type: "video", name: "Design pitch.mp4", title: "Fable — Design pitch", src: "assets/fable/pitch.mp4", poster: "assets/fable/poster.jpg" }
-      ]
-    },
-    {
-      name: "Centre for Sight",
-      group: "older",   // "recent", "older" or "way older"
-      files: [
-        { type: "doc", name: "About project.txt", width: 460, height: 600, body: [
-          "# Centre for Sight",
-          "A website redesign proposal for one of India's leading eye-care networks, with more than 80 centres across 30 cities.",
-          ["Type: Pitch design", "Role: Design lead", "Scope: UX research, UI design", "Platform: Mobile first (89.4% of visitors use mobile)"],
-          "# My role",
-          "I led the design process from research through to the final screens, supported by my manager, who contributed guidance on the information structure. The design was refined through several rounds of internal review.",
-          "# The problem",
-          "The existing website appeared outdated and cluttered, and patients struggled to find the information they needed. This was reflected in an 81% bounce rate and a 0.30% call-back conversion rate.",
-          "# The solution",
-          "A cleaner, structured experience tailored to patients' needs, with simpler navigation, generous spacing and a clear path to booking an appointment.",
-          "# Key learnings",
-          "The iterative review process strengthened my approach to structuring information for diverse user groups, and to presenting and justifying design decisions to stakeholders."
-        ]},
-        // Case study exported as 15 sections. `seamless` stacks them with no gaps.
-        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
-          "assets/cfs/case-1.jpg", "assets/cfs/case-2.jpg", "assets/cfs/case-3.jpg", "assets/cfs/case-4.jpg", "assets/cfs/case-5.jpg", "assets/cfs/case-6.jpg", "assets/cfs/case-7.jpg", "assets/cfs/case-8.jpg", "assets/cfs/case-9.jpg", "assets/cfs/case-10.jpg", "assets/cfs/case-11.jpg", "assets/cfs/case-12.jpg", "assets/cfs/case-13.jpg", "assets/cfs/case-14.jpg", "assets/cfs/case-15.jpg"
-        ]},
-        { type: "scroll", name: "Desktop design", title: "Centre for Sight — Desktop design", image: "assets/cfs/desktop.jpg" },
-        { type: "scroll", name: "Mobile design", title: "Centre for Sight — Mobile design", image: "assets/cfs/mobile.jpg", width: 420, height: 680 }
-      ]
-    },
-    {
-      name: "ARCON",
-      group: "older",   // "recent", "older" or "way older"
-      files: [
-        { type: "doc", name: "About project.txt", width: 460, height: 540, body: [
-          "# ARCON",
-          "Website revamp for a digital security company that provides Privileged Access Management (PAM) and IT risk-control and compliance products.",
-          ["Client: ARCON Net", "Industry: Digital security", "Year: 2025", "Tools: Figma, Illustrator, After Effects"],
-          "# The problem",
-          "The old website was holding the company back:",
-          ["Outdated look and hard to navigate", "Key information and links were missing", "The homepage didn't explain the full range of services", "Weak credibility and few leads"],
-          "# The solution",
-          "A modern, intuitive UI/UX revamp:",
-          ["A clear homepage story covering every service and product", "Easy flow of information across the site", "Signals that build industry credibility", "Layouts optimised for lead generation"]
-        ]},
-        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
-          "assets/arcon/case-1.jpg", "assets/arcon/case-2.jpg", "assets/arcon/case-3.jpg",
-          "assets/arcon/case-4.jpg", "assets/arcon/case-5.jpg", "assets/arcon/case-6.jpg",
-          "assets/arcon/case-7.jpg"
-        ]}
+        { type: "scroll", name: "Our Story design", title: "BRWN Factor — Our Story", image: "assets/brwn/our-story.jpg" }
       ]
     },
     {
@@ -255,6 +184,78 @@ window.PORTFOLIO = {
         ]},
         { type: "scroll", name: "Desktop design", title: "Render — Desktop design", image: "assets/render-clinic/desktop.jpg" },
         { type: "scroll", name: "Mobile design", title: "Render — Mobile design", image: "assets/render-clinic/mobile.jpg", width: 420, height: 680 }
+      ]
+    },
+    {
+      name: "ARCON",
+      group: "older",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 460, height: 540, body: [
+          "# ARCON",
+          "Website revamp for a digital security company that provides Privileged Access Management (PAM) and IT risk-control and compliance products.",
+          ["Client: ARCON Net", "Industry: Digital security", "Year: 2025", "Tools: Figma, Illustrator, After Effects"],
+          "# The problem",
+          "The old website was holding the company back:",
+          ["Outdated look and hard to navigate", "Key information and links were missing", "The homepage didn't explain the full range of services", "Weak credibility and few leads"],
+          "# The solution",
+          "A modern, intuitive UI/UX revamp:",
+          ["A clear homepage story covering every service and product", "Easy flow of information across the site", "Signals that build industry credibility", "Layouts optimised for lead generation"]
+        ]},
+        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
+          "assets/arcon/case-1.jpg", "assets/arcon/case-2.jpg", "assets/arcon/case-3.jpg",
+          "assets/arcon/case-4.jpg", "assets/arcon/case-5.jpg", "assets/arcon/case-6.jpg",
+          "assets/arcon/case-7.jpg"
+        ]},
+        { type: "scroll", name: "Desktop design", title: "ARCON — Desktop design", image: "assets/arcon/desktop.jpg" },
+        { type: "scroll", name: "Mobile design", title: "ARCON — Mobile design", image: "assets/arcon/mobile.jpg", width: 420, height: 680 }
+      ]
+    },
+    {
+      name: "Centre for Sight",
+      group: "older",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 460, height: 600, body: [
+          "# Centre for Sight",
+          "A website redesign proposal for one of India's leading eye-care networks, with more than 80 centres across 30 cities.",
+          ["Type: Pitch design", "Role: Design lead", "Scope: UX research, UI design", "Platform: Mobile first (89.4% of visitors use mobile)"],
+          "# My role",
+          "I led the design process from research through to the final screens, supported by my manager, who contributed guidance on the information structure. The design was refined through several rounds of internal review.",
+          "# The problem",
+          "The existing website appeared outdated and cluttered, and patients struggled to find the information they needed. This was reflected in an 81% bounce rate and a 0.30% call-back conversion rate.",
+          "# The solution",
+          "A cleaner, structured experience tailored to patients' needs, with simpler navigation, generous spacing and a clear path to booking an appointment.",
+          "# Key learnings",
+          "The iterative review process strengthened my approach to structuring information for diverse user groups, and to presenting and justifying design decisions to stakeholders."
+        ]},
+        // Case study exported as 15 sections. `seamless` stacks them with no gaps.
+        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
+          "assets/cfs/case-1.jpg", "assets/cfs/case-2.jpg", "assets/cfs/case-3.jpg", "assets/cfs/case-4.jpg", "assets/cfs/case-5.jpg", "assets/cfs/case-6.jpg", "assets/cfs/case-7.jpg", "assets/cfs/case-8.jpg", "assets/cfs/case-9.jpg", "assets/cfs/case-10.jpg", "assets/cfs/case-11.jpg", "assets/cfs/case-12.jpg", "assets/cfs/case-13.jpg", "assets/cfs/case-14.jpg", "assets/cfs/case-15.jpg"
+        ]},
+        { type: "scroll", name: "Desktop design", title: "Centre for Sight — Desktop design", image: "assets/cfs/desktop.jpg" },
+        { type: "scroll", name: "Mobile design", title: "Centre for Sight — Mobile design", image: "assets/cfs/mobile.jpg", width: 420, height: 680 }
+      ]
+    },
+    {
+      name: "Fable",
+      group: "older",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 440, height: 470, body: [
+          "# Fable by the Sea",
+          "Landing page for a new premium skincare brand launching with one product, a retinol serum, and no website yet.",
+          ["Role: UI/UX Designer", "Year: 2024 · 1 week", "Tools: Figma, Photoshop"],
+          "# The goal",
+          "Introduce the brand and tell one product's story, its features, ingredients and USPs, in a calm, premium way.",
+          "# Outcome",
+          "The client liked the flow and took the design. It hasn't been built yet."
+        ]},
+        // Case study exported as 8 sections. `seamless` stacks them with no gaps.
+        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
+          "assets/fable/case-1.jpg", "assets/fable/case-2.jpg", "assets/fable/case-3.jpg", "assets/fable/case-4.jpg",
+          "assets/fable/case-5.jpg", "assets/fable/case-6.jpg", "assets/fable/case-7.jpg", "assets/fable/case-8.jpg"
+        ]},
+        { type: "scroll", name: "Landing page", title: "Fable by the Sea — Landing page", image: "assets/fable/homepage.jpg" },
+        // type "video": plays inside the window (muted, looping, with controls). poster = still shown while loading.
+        { type: "video", name: "Design pitch.mp4", title: "Fable — Design pitch", src: "assets/fable/pitch.mp4", poster: "assets/fable/poster.jpg" }
       ]
     },
     {
