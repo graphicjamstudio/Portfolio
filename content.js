@@ -129,6 +129,30 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      name: "BRWN Factor",
+      group: "recent",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 460, height: 600, body: [
+          "# BRWN Factor",
+          "Website design for BRWN Factor, a luxury lingerie brand based in Coimbatore and created for brown women. The website launched in March 2026, around International Women's Day.",
+          ["Type: Freelance", "Role: Lead designer", "Pages: Homepage, Our Story, Collections, Product page, FAQs", "Timeline: ~1.5 months design, 0.5–1 month development"],
+          "# The challenge",
+          "Designing a website for a new brand, built on a distinct set of USPs for South Indian brown women. With no existing presence, the website needed to introduce the brand, communicate its value proposition clearly and establish a premium perception.",
+          "# My role",
+          "I led the project and the design, working closely with a freelance developer through build and launch. I defined the visual direction for the photography with a moodboard and Pinterest references, and finalised it with the team and the photographer.",
+          "# The approach",
+          "The brand's USPs are positioned directly beneath the hero, followed by a concise, intuitive flow for Indian shoppers. The process covered referencing, wireframing, design and prototyping of hover and scroll interactions."
+        ]},
+        // Case study exported as 17 sections. `seamless` stacks them with no gaps.
+        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
+          "assets/brwn/case-1.jpg", "assets/brwn/case-2.jpg", "assets/brwn/case-3.jpg", "assets/brwn/case-4.jpg", "assets/brwn/case-5.jpg", "assets/brwn/case-6.jpg", "assets/brwn/case-7.jpg", "assets/brwn/case-8.jpg", "assets/brwn/case-9.jpg", "assets/brwn/case-10.jpg", "assets/brwn/case-11.jpg", "assets/brwn/case-12.jpg", "assets/brwn/case-13.jpg", "assets/brwn/case-14.jpg", "assets/brwn/case-15.jpg", "assets/brwn/case-16.jpg", "assets/brwn/case-17.jpg"
+        ]},
+        { type: "scroll", name: "Homepage design", title: "BRWN Factor — Homepage", image: "assets/brwn/homepage.jpg" },
+        { type: "scroll", name: "Our Story design", title: "BRWN Factor — Our Story", image: "assets/brwn/our-story.jpg" },
+        { type: "scroll", name: "Mobile design", title: "BRWN Factor — Mobile", image: "assets/brwn/mobile.jpg", width: 420, height: 680 }
+      ]
+    },
+    {
       name: "Fable",
       group: "older",   // "recent", "older" or "way older"
       files: [
