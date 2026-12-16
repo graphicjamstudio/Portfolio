@@ -220,21 +220,21 @@ window.PORTFOLIO = {
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 580, body: [
           "# Glow & Lovely InstaGlow",
-          "Product landing page for InstaGlow, Glow & Lovely's multivitamin face wash, designed at Schbang. The brand wanted a separate page to highlight the product's specifications and benefits.",
+          "Product landing page for InstaGlow, the multivitamin face wash by Glow & Lovely, designed at Schbang. The brand required a dedicated page to present the product's specifications and benefits.",
           ["Role: UI/UX Designer", "Agency: Schbang", "Year: 2024", "Timeline: 2 weeks, desktop and mobile", "Tools: Figma, Photoshop"],
           "# The brief",
-          "A vibrant website that captures the audience's attention and presents the product clearly as part of its campaign.",
+          "A vibrant website to capture the audience's attention and present the product clearly in support of its campaign.",
           "# The approach",
           [
-            "Water splashes, glossy capsules and light bubbles bring freshness to the page.",
-            "The ingredients and benefits are arranged around the product instead of in long text.",
-            "Splashes animate on scroll in the second section, and the descriptions animate on hover.",
-            "Customer video stories and reviews build trust before the final call to action."
+            "Water splashes, glossy capsules and light bubbles establish a fresh, refreshing visual language.",
+            "The ingredients and benefits are arranged around the product rather than presented as long-form text.",
+            "Subtle motion supports the experience, with splashes animating on scroll and descriptions responding on hover.",
+            "Customer video testimonials and reviews build trust ahead of the final call to action."
           ],
           "# Collaboration",
-          "I reported to my manager for reviews and to clear questions, and worked alongside the developer to build the page, exporting the assets and explaining how each element should animate.",
+          "I reported to my manager for design reviews and to resolve open questions, and collaborated with the developer during the build, exporting the assets and defining how each element should animate.",
           "# Outcome",
-          "The page went live in 2024 and remained up for several months as part of the InstaGlow campaign. It has since been taken down."
+          "The page went live in 2024 and remained active for several months as part of the InstaGlow campaign. It has since been taken down."
         ]},
         { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
           "assets/glow-lovely/case-1.jpg",
@@ -249,8 +249,7 @@ window.PORTFOLIO = {
           "assets/glow-lovely/case-10.jpg",
           "assets/glow-lovely/case-11.jpg",
           "assets/glow-lovely/case-12.jpg",
-          "assets/glow-lovely/case-13.jpg",
-          "assets/glow-lovely/case-14.jpg"
+          "assets/glow-lovely/case-13.jpg"
         ]},
         { type: "scroll", name: "Desktop design", title: "Glow & Lovely InstaGlow — Desktop design", image: "assets/glow-lovely/desktop.jpg" },
         { type: "scroll", name: "Mobile design", title: "Glow & Lovely InstaGlow — Mobile design", image: "assets/glow-lovely/mobile.jpg", width: 420, height: 680 }
