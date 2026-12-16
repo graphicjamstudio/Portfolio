@@ -142,6 +142,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .win.anim{transition:left .2s ease,top .2s ease,width .2s ease,height .2s ease}
 .wb.dark,.wb.dark .sc{background:#000}
 .vid{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.txt a{color:#2091bf;text-decoration:underline;font-weight:600}
 .site{display:block;width:100%;height:100%;border:0;background:#fff}
 
 /* desktop widgets (clock · weather · calendar) */
@@ -706,7 +707,8 @@ document.addEventListener('keydown', e => {
 
 /* ---------- window contents ---------- */
 const PAL = [['#fcb743','#000'],['#2091bf','#fff'],['#9999ff','#00005b'],['#ff8a7a','#2b0000'],['#aad1d1','#000']];
-const fmt = s => { const m = String(s).match(/^([^:]{1,40}):\s(.+)$/s); return m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(s); };
+const linkify = h => h.replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>`);
+const fmt = s => { const m = String(s).match(/^([^:]{1,40}):\s(.+)$/s); return linkify(m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(s)); };
 // About window: photo + intro, sections, photo grid (each photo opens in the viewer)
 function aboutBody(sc, A) {
   const d = document.createElement('div'); d.className = 'ab';

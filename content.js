@@ -4,6 +4,7 @@
    • Add a project: copy one { name, files } block inside `projects`.
    • File types inside a project:
        "doc"    → text window (like About info.txt). `body` = paragraphs.
+                  Web addresses (https://…) in the text become clickable links.
        "pdf"    → scrolling page viewer. `pages` = images of each PDF page
                   (export your PDF pages as JPG/PNG, e.g. assets/nivea/cs-1.jpg).
                   Leave `pages` empty to show placeholder pages.
@@ -143,7 +144,10 @@ window.PORTFOLIO = {
           "# My role",
           "I led the project and the design, working closely with a freelance developer through build and launch. I defined the visual direction for the photography with a moodboard and Pinterest references, and finalised it with the team and the photographer.",
           "# The approach",
-          "The brand's USPs are positioned directly beneath the hero, followed by a concise, intuitive flow for Indian shoppers. The process covered referencing, wireframing, design and prototyping of hover and scroll interactions."
+          "The brand's USPs are positioned directly beneath the hero, followed by a concise, intuitive flow for Indian shoppers. The process covered referencing, wireframing, design and prototyping of hover and scroll interactions.",
+          "# Live website",
+          "The website is live. Visitors are encouraged to explore it to experience the design, imagery and interactions in full.",
+          "Website: https://brwnfactor.com/"
         ]},
         // Case study exported as 17 sections. `seamless` stacks them with no gaps.
         { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
@@ -172,7 +176,10 @@ window.PORTFOLIO = {
             "Warmth + precision: premium healthcare needs empathy and clinical professionalism in balance.",
             "Hierarchy over decoration: clear type and spacing do more for usability than extra visuals.",
             "Patients first: content written around their concerns, not medical jargon, is easier to find."
-          ]
+          ],
+          "# Live website",
+          "The website is live. Visitors are encouraged to explore it to experience the redesign in full.",
+          "Website: https://renderclinic.com/"
         ]},
         // Case study exported from Figma as 7 PNG sections → compressed to JPG. `seamless` stacks them with no gaps.
         { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
