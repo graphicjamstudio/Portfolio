@@ -222,47 +222,6 @@ window.PORTFOLIO = {
       ]
     },
     {
-      name: "Glow & Lovely",
-      group: "recent",   // "recent", "older" or "way older"
-      files: [
-        { type: "doc", name: "About project.txt", width: 460, height: 580, body: [
-          "# Glow & Lovely InstaGlow",
-          "Product landing page for InstaGlow, the multivitamin face wash by Glow & Lovely, designed at Schbang. The brand required a dedicated page to present the product's specifications and benefits.",
-          ["Role: UI/UX Designer", "Agency: Schbang", "Year: 2024", "Timeline: 2 weeks, desktop and mobile", "Tools: Figma, Photoshop"],
-          "# The brief",
-          "A vibrant website to capture the audience's attention and present the product clearly in support of its campaign.",
-          "# The approach",
-          [
-            "Water splashes, glossy capsules and light bubbles establish a fresh, refreshing visual language.",
-            "The ingredients and benefits are arranged around the product rather than presented as long-form text.",
-            "Subtle motion supports the experience, with splashes animating on scroll and descriptions responding on hover.",
-            "Customer video testimonials and reviews build trust ahead of the final call to action."
-          ],
-          "# Collaboration",
-          "I reported to my manager for design reviews and to resolve open questions, and collaborated with the developer during the build, exporting the assets and defining how each element should animate.",
-          "# Outcome",
-          "The page went live in 2024 and remained active for several months as part of the InstaGlow campaign. It has since been taken down."
-        ]},
-        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
-          "assets/glow-lovely/case-1.jpg",
-          "assets/glow-lovely/case-2.jpg",
-          "assets/glow-lovely/case-3.jpg",
-          "assets/glow-lovely/case-4.jpg",
-          "assets/glow-lovely/case-5.jpg",
-          "assets/glow-lovely/case-6.jpg",
-          "assets/glow-lovely/case-7.jpg",
-          "assets/glow-lovely/case-8.jpg",
-          "assets/glow-lovely/case-9.jpg",
-          "assets/glow-lovely/case-10.jpg",
-          "assets/glow-lovely/case-11.jpg",
-          "assets/glow-lovely/case-12.jpg",
-          "assets/glow-lovely/case-13.jpg"
-        ]},
-        { type: "scroll", name: "Desktop design", title: "Glow & Lovely InstaGlow — Desktop design", image: "assets/glow-lovely/desktop.jpg" },
-        { type: "scroll", name: "Mobile design", title: "Glow & Lovely InstaGlow — Mobile design", image: "assets/glow-lovely/mobile.jpg", width: 420, height: 680 }
-      ]
-    },
-    {
       name: "ARCON",
       group: "older",   // "recent", "older" or "way older"
       files: [
@@ -336,6 +295,47 @@ window.PORTFOLIO = {
         { type: "scroll", name: "Landing page", title: "Fable by the Sea — Landing page", image: "assets/fable/homepage.jpg" },
         // type "video": plays inside the window (muted, looping, with controls). poster = still shown while loading.
         { type: "video", name: "Design pitch.mp4", title: "Fable — Design pitch", src: "assets/fable/pitch.mp4", poster: "assets/fable/poster.jpg" }
+      ]
+    },
+    {
+      name: "Glow & Lovely",
+      group: "older",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 460, height: 580, body: [
+          "# Glow & Lovely InstaGlow",
+          "Product landing page for InstaGlow, the multivitamin face wash by Glow & Lovely, designed at Schbang. The brand required a dedicated page to present the product's specifications and benefits.",
+          ["Role: UI/UX Designer", "Agency: Schbang", "Year: 2024", "Timeline: 2 weeks, desktop and mobile", "Tools: Figma, Photoshop"],
+          "# The brief",
+          "A vibrant website to capture the audience's attention and present the product clearly in support of its campaign.",
+          "# The approach",
+          [
+            "Water splashes, glossy capsules and light bubbles establish a fresh, refreshing visual language.",
+            "The ingredients and benefits are arranged around the product rather than presented as long-form text.",
+            "Subtle motion supports the experience, with splashes animating on scroll and descriptions responding on hover.",
+            "Customer video testimonials and reviews build trust ahead of the final call to action."
+          ],
+          "# Collaboration",
+          "I reported to my manager for design reviews and to resolve open questions, and collaborated with the developer during the build, exporting the assets and defining how each element should animate.",
+          "# Outcome",
+          "The page went live in 2024 and remained active for several months as part of the InstaGlow campaign. It has since been taken down."
+        ]},
+        { type: "pdf", name: "Case study.pdf", seamless: true, width: 900, height: 640, pages: [
+          "assets/glow-lovely/case-1.jpg",
+          "assets/glow-lovely/case-2.jpg",
+          "assets/glow-lovely/case-3.jpg",
+          "assets/glow-lovely/case-4.jpg",
+          "assets/glow-lovely/case-5.jpg",
+          "assets/glow-lovely/case-6.jpg",
+          "assets/glow-lovely/case-7.jpg",
+          "assets/glow-lovely/case-8.jpg",
+          "assets/glow-lovely/case-9.jpg",
+          "assets/glow-lovely/case-10.jpg",
+          "assets/glow-lovely/case-11.jpg",
+          "assets/glow-lovely/case-12.jpg",
+          "assets/glow-lovely/case-13.jpg"
+        ]},
+        { type: "scroll", name: "Desktop design", title: "Glow & Lovely InstaGlow — Desktop design", image: "assets/glow-lovely/desktop.jpg" },
+        { type: "scroll", name: "Mobile design", title: "Glow & Lovely InstaGlow — Mobile design", image: "assets/glow-lovely/mobile.jpg", width: 420, height: 680 }
       ]
     },
     {
