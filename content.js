@@ -207,7 +207,11 @@ window.PORTFOLIO = {
           "assets/arcon/case-7.jpg"
         ]},
         { type: "scroll", name: "Desktop design", title: "ARCON — Desktop design", image: "assets/arcon/desktop.jpg" },
-        { type: "scroll", name: "Mobile design", title: "ARCON — Mobile design", image: "assets/arcon/mobile.jpg", width: 420, height: 680 }
+        { type: "scroll", name: "Mobile design", title: "ARCON — Mobile design", image: "assets/arcon/mobile.jpg", width: 420, height: 680 },
+        // Moodboard: 13 landscape pages, shown with gaps like a PDF.
+        { type: "pdf", name: "Moodboard", width: 900, height: 600, pages: [
+          "assets/arcon/moodboard/page-1.jpg", "assets/arcon/moodboard/page-2.jpg", "assets/arcon/moodboard/page-3.jpg", "assets/arcon/moodboard/page-4.jpg", "assets/arcon/moodboard/page-5.jpg", "assets/arcon/moodboard/page-6.jpg", "assets/arcon/moodboard/page-7.jpg", "assets/arcon/moodboard/page-8.jpg", "assets/arcon/moodboard/page-9.jpg", "assets/arcon/moodboard/page-10.jpg", "assets/arcon/moodboard/page-11.jpg", "assets/arcon/moodboard/page-12.jpg", "assets/arcon/moodboard/page-13.jpg"
+        ]}
       ]
     },
     {
