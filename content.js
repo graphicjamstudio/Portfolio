@@ -11,6 +11,8 @@
        "scroll" → one long design image scrolled inside the window
                   (e.g. a full website screen). `image` = path to the image.
                   Leave empty to show a placeholder.
+       "site"   → a live, interactive web page inside the window
+                  (e.g. a coded prototype). `src` = path to its index.html.
    • Optional per window: width / height (px), color (title-bar colour).
    • In a "doc" body: "# Heading" makes a heading, ["a", "b"] makes a
      bullet list, and "Label: text" puts the label in bold.
@@ -184,6 +186,32 @@ window.PORTFOLIO = {
         ]},
         { type: "scroll", name: "Desktop design", title: "Render — Desktop design", image: "assets/render-clinic/desktop.jpg" },
         { type: "scroll", name: "Mobile design", title: "Render — Mobile design", image: "assets/render-clinic/mobile.jpg", width: 420, height: 680 }
+      ]
+    },
+    {
+      name: "AgriXe",
+      group: "recent",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 460, height: 560, body: [
+          "# AgriXe",
+          "Pitch design for AgriXe, a spice trade and export brand. AgriXe runs a merchant-to-merchant platform where traders bid on, buy and sell spice lots.",
+          ["Role: UI/UX Designer", "Type: Pitch design (desktop website)", "Tools: Figma"],
+          "# The brief",
+          "The website needed to do three things:",
+          ["Promote the AgriXe app", "Explain how the app works", "Introduce the company and what it does"],
+          "# The approach",
+          [
+            "An animated opening that carries visitors from the hero into the platform's key figures.",
+            "A step-by-step overview of how bidding, selling and choosing lots works in the app.",
+            "A sourcing section that presents the quality of the spices traded on the platform.",
+            "A features walkthrough and a download section to drive app installs."
+          ],
+          "# Outcome",
+          "The pitch was not taken forward. The design is presented here as an interactive website, built from the Figma prototype.",
+          "Open Interactive website and scroll through it to see the animations."
+        ]},
+        // Live, scrollable build of the design (assets/agrixe/site/index.html), shown in an iframe.
+        { type: "site", name: "Interactive website", title: "AgriXe — Interactive website", src: "assets/agrixe/site/index.html", width: 1040, height: 620 }
       ]
     },
     {
