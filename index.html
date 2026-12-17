@@ -849,7 +849,7 @@ function openDownload() {
       setTimeout(() => f.elements.contact.focus(), 200);
     }});
 }
-const openProjects = () => openWin('projects', {slot:'projects', title:'Projects', icon:ICON.folder, color:'#2091bf', w:866, h:520,
+const openProjects = () => openWin('projects', {slot:'projects', title:'Projects', icon:ICON.folder, color:'#2091bf', w:600, h:520,
   render: sc => {
     const groups = C.projectGroups || [{id:'older', label:''}];
     groups.forEach((gr, gi) => {

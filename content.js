@@ -275,6 +275,31 @@ window.PORTFOLIO = {
       ]
     },
     {
+      name: "OnePlus",
+      group: "older",   // "recent", "older" or "way older"
+      files: [
+        { type: "doc", name: "About project.txt", width: 460, height: 580, body: [
+          "# OnePlus 11 5G × Amazon",
+          "Amazon brand store page for the launch of the OnePlus 11 5G, designed at Schbang while working as a vendor for Amazon.",
+          ["Role: UI/UX Designer", "Agency: Schbang (vendor for Amazon)", "Year: 2023", "Tools: Figma, After Effects"],
+          "# The brief",
+          "OnePlus supplied its product assets and existing designs. The store page had to be recreated for Amazon using only the components available in the Amazon page builder.",
+          "# The approach",
+          [
+            "Replanned the existing OnePlus design and redesigned each section to work within the page builder's components.",
+            "Five feature sections present the Hasselblad camera, portrait mode, gaming, charging and RAM.",
+            "Interactive moments include a zoom slider for the camera and a portrait gallery."
+          ],
+          "# Motion",
+          "For the final two sections, charging and RAM, I conceived and animated custom motion in After Effects using the PNG assets supplied by OnePlus. I pitched the concept to the Amazon team, who approved it for the page.",
+          "# Outcome",
+          "The page went live with the launch of the OnePlus 11 5G.",
+          "Open Interactive website and scroll through it to see the animations."
+        ]},
+        { type: "site", name: "Interactive website", title: "OnePlus 11 5G × Amazon — Interactive website", src: "assets/oneplus/site/index.html", width: 1040, height: 620 }
+      ]
+    },
+    {
       name: "Fable",
       group: "older",   // "recent", "older" or "way older"
       files: [

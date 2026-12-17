@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnePlus 11 5G — Amazon brand store</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<style>
+/* Laid out in Figma design pixels on a 1440-wide page and scaled to the window with CSS zoom. */
+:root{--red:#f50514}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:"Inter Variable","Inter",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none}
+#page{width:1440px;position:relative;overflow:clip;background:#000}
+.shot{width:1440px}
+
+/* scroll fade-in, as prototyped */
+.fade{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(0,0,.3,1),transform 1s cubic-bezier(0,0,.3,1)}
+.fade.in{opacity:1;transform:none}
+
+#features{padding:101px 0 0}
+.feat{position:relative;margin-left:173px;width:1094px}
+.label{font-size:14px;line-height:20px;color:var(--red);letter-spacing:.01em}
+.title{font-size:64px;line-height:70px;font-weight:300;letter-spacing:-.025em;margin-top:10px}
+.body{font-size:16px;line-height:25px;color:rgba(255,255,255,.86);margin-top:20px;font-weight:300}
+.txt{position:absolute;width:523px}
+
+/* 1 · Hasselblad Simulation (drag to zoom) */
+#sim{height:486px}
+#sim .frame{position:absolute;left:0;top:0;width:527px;height:352px;overflow:hidden;background:#111}
+#sim .frame img{width:100%;height:100%;object-fit:cover;transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+#sim .frame.drag img{transition:transform .08s linear}
+#sim .txt{left:567px;top:20px}
+#zoom{position:absolute;left:0;top:398px;width:527px;height:88px;user-select:none;-webkit-user-select:none}
+#zoom .lb{position:absolute;top:0;font-size:18px;line-height:22px;transform:translateX(-50%);cursor:pointer;color:#fff;transition:color .3s,font-size .3s}
+#zoom .lb.on{color:var(--red);font-size:22px}
+#zoom .dots{position:absolute;left:43px;top:40px;width:436px;height:4px;display:flex;justify-content:space-between}
+#zoom .dots i{width:4px;height:4px;border-radius:50%;background:#fff}
+#zoom .dots i.r{background:var(--red)}
+#knob{position:absolute;top:56px;left:43px;width:24px;height:22px;margin-left:-12px;cursor:grab;touch-action:none;transition:left .35s cubic-bezier(.2,.7,.3,1)}
+#knob.drag{transition:none;cursor:grabbing}
+#knob:before{content:"";position:absolute;left:0;top:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid #fff}
+
+/* 2 · Portrait mode (click thumbnails) */
+#por{height:420px;margin-top:151px}
+#por .txt{left:0;top:166px;width:500px}
+#por .frame{position:absolute;left:567px;top:0;width:527px;height:420px;overflow:hidden;background:#111}
+#por .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+#por .frame>img.on{opacity:1}
+#por .p2{object-position:50% 30%}
+.thumbs{position:absolute;left:25px;top:96px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.thumbs button{width:86px;height:63px;border:2px solid transparent;background:none;padding:0;cursor:pointer;overflow:hidden;transition:border-color .3s}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{border-color:#fff}
+
+/* 3 · Gaming */
+#gam{height:421px;margin-top:150px}
+#gam .frame{position:absolute;left:0;top:0;width:527px;height:421px;overflow:hidden}
+#gam .frame img{width:100%;height:100%;object-fit:cover}
+#gam .txt{left:567px;top:135px}
+
+/* 4 · Charging (animation) */
+#chg{height:414px;margin-top:150px}
+#chg .txt{left:0;top:150px;width:470px}
+#chgV{position:absolute;left:603px;top:3px;width:463px;height:429px}
+
+/* 5 · Power & Efficiency (animation) */
+#pow{height:464px;margin-top:100px;margin-left:0;width:1440px}
+#ramV{position:absolute;left:96px;top:-12px;width:600px;height:480px}
+.av{display:block;background:#000;pointer-events:none}
+#pow .txt{left:740px;top:150px}
+#pow .title{white-space:nowrap}
+
+#prod{margin-top:40px;position:relative;z-index:2}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="page">
+  <img class="shot fade in" src="assets/hero.jpg" alt="Amazon store page hero: OnePlus 11 5G, The Shape of Power, co-developed with Hasselblad">
+  <img class="shot fade" src="assets/widget.jpg" alt="Amazon product detail widget for OnePlus 11 5G">
+
+  <div id="features">
+    <section id="sim" class="feat fade">
+      <div class="frame" id="simFrame"><img id="simImg" src="assets/beach.jpg" alt="Photo of a person on rocks by the sea, shot on OnePlus 11 5G"></div>
+      <div id="zoom">
+        <span class="lb on" data-i="0" style="left:43px">1x</span>
+        <span class="lb" data-i="1" style="left:127px">5x</span>
+        <span class="lb" data-i="2" style="left:228px">10x</span>
+        <span class="lb" data-i="3" style="left:479px">30x</span>
+        <div class="dots" id="dots"></div>
+        <div id="knob" role="slider" aria-label="Zoom" aria-valuetext="1x" tabindex="0"></div>
+      </div>
+      <div class="txt">
+        <div class="label">Sharp Images</div>
+        <h2 class="title">Hasselblad<br>Simulation</h2>
+        <p class="body">The main camera sensor, the IMX709 portrait tele lens delivers DSLR-like depth-tracking, natural bokeh and flares. It mimics the optical standards of Hasselblad XCD 30mm and 65mm lenses for perfectly sharp portraits and zoomed in pictures with no details compromised.</p>
+      </div>
+    </section>
+
+    <section id="por" class="feat fade">
+      <div class="txt">
+        <div class="label">Portrait Mode</div>
+        <h2 class="title">Hasselblad<br>Portrait Mode</h2>
+        <p class="body">Portraits are within reach, thanks to the 32-megapixel portrait tele lens with autofocus. You can easily shoot images with almost DSLR-like depth-tracking, natural bokeh, and light flare effects.</p>
+      </div>
+      <div class="frame">
+        <img class="on" src="assets/p1.jpg" alt="Portrait of a young man in a beanie">
+        <img class="p2" src="assets/p2.jpg" alt="Portrait of a young man against a slatted wall">
+        <div class="thumbs">
+          <button class="on" data-i="0" aria-label="Portrait 1"><img src="assets/p1.jpg" alt=""></button>
+          <button data-i="1" aria-label="Portrait 2"><img src="assets/p2.jpg" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gam" class="feat fade">
+      <div class="frame"><img src="assets/gaming.jpg" alt="Two friends playing a racing game on OnePlus 11 5G"></div>
+      <div class="txt">
+        <div class="label">HyperBoost Gaming Engine</div>
+        <h2 class="title">Entertainment<br>Reimagined</h2>
+        <p class="body">Gaming visuals have never been this smooth on a OnePlus phone. On HyperBoost Gaming Engine, the machine learning GPA frame rate stabilization technology actively learns and adapts to the user's game.</p>
+      </div>
+    </section>
+
+    <section id="chg" class="feat fade">
+      <div class="txt">
+        <div class="label">SUPERVOOC charging</div>
+        <h2 class="title">Keep It 100</h2>
+        <p class="body">OnePlus 11 5G's 100W SUPERVOOC fast charging takes a mere 25 minutes to reach full battery status on Smart Rapid Charge.</p>
+      </div>
+      <video id="chgV" class="av" src="assets/charge.mp4" poster="assets/charge_0.jpg" muted playsinline preload="auto" aria-label="Animation: the cable plugs in and the battery charges to 100% in 25 minutes"></video>
+    </section>
+
+    <section id="pow" class="feat fade">
+      <video id="ramV" class="av" src="assets/ram.mp4" poster="assets/ram_0.jpg" muted playsinline preload="auto" aria-label="Animation: the 16GB RAM chip drops into place inside the phone and lights up"></video>
+      <div class="txt">
+        <div class="label">16GB RAM</div>
+        <h2 class="title">Power &amp; Efficiency</h2>
+        <p class="body">With up to 16 GB of next-gen LPDDR5X RAM, dial everything up to 11 on OnePlus 11 5G. RAM-Vita compresses apps and intelligently allocates RAM for future-proof fluency.</p>
+      </div>
+    </section>
+  </div>
+
+  <img id="prod" class="shot fade" src="assets/products.jpg" alt="OnePlus phones listed on Amazon with prices and Add to Cart buttons">
+</div>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), page=$('#page');
+  function fit(){page.style.zoom=window.innerWidth/1440}
+  addEventListener('resize',fit); fit();
+
+  /* fade sections in as they scroll into view; charging + power animations start with them */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    const v=e.target.querySelector('video.av'); if(v)setTimeout(()=>{v.currentTime=0;v.play().catch(()=>{})},350);
+    io.unobserve(e.target);
+  }),{threshold:.3});
+  document.querySelectorAll('.fade:not(.in)').forEach(el=>io.observe(el));
+
+  /* 1 · zoom slider */
+  const stops=[43,127,228,479], scales=[1,1.32,1.75,9], fx=[.5,.5,.5,.4935], fy=[.5,.48,.45,.315], names=['1x','5x','10x','30x'];
+  const dots=$('#dots'); for(let i=0;i<20;i++){const d=document.createElement('i'); if(i===0)d.className='r'; dots.appendChild(d)}
+  const knob=$('#knob'), img=$('#simImg'), frame=$('#simFrame'), lbs=[...document.querySelectorAll('#zoom .lb')];
+  function scaleAt(x){for(let i=0;i<3;i++){if(x<=stops[i+1]){const t=(x-stops[i])/(stops[i+1]-stops[i]);return scales[i]+t*(scales[i+1]-scales[i])}}return scales[3]}
+  function lerpAt(x,a){for(let i=0;i<3;i++){if(x<=stops[i+1]){const t=(x-stops[i])/(stops[i+1]-stops[i]);return a[i]+t*(a[i+1]-a[i])}}return a[3]}
+  function setX(x){x=Math.max(stops[0],Math.min(stops[3],x));knob.style.left=x+'px';const k=scaleAt(x),W=527,H=352;let tx=W/2-k*lerpAt(x,fx)*W,ty=H/2-k*lerpAt(x,fy)*H;tx=Math.min(0,Math.max(W-k*W,tx));ty=Math.min(0,Math.max(H-k*H,ty));img.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+    const red=Math.round((x-43)/(436/19)); [...dots.children].forEach((d,i)=>d.className=i===red?'r':'')}
+  function snap(i){knob.classList.remove('drag');frame.classList.remove('drag');setX(stops[i]);
+    lbs.forEach((l,k)=>l.classList.toggle('on',k===i));knob.setAttribute('aria-valuetext',names[i])}
+  let cur=0;
+  lbs.forEach(l=>l.addEventListener('click',()=>snap(cur=+l.dataset.i)));
+  knob.addEventListener('pointerdown',e=>{knob.setPointerCapture(e.pointerId);knob.classList.add('drag');frame.classList.add('drag');
+    const z=parseFloat(page.style.zoom)||1, r=$('#zoom').getBoundingClientRect();
+    const move=ev=>setX((ev.clientX-r.left)/z);
+    const up=ev=>{knob.removeEventListener('pointermove',move);knob.removeEventListener('pointerup',up);
+      const x=(ev.clientX-r.left)/z; let b=0;stops.forEach((s,i)=>{if(Math.abs(s-x)<Math.abs(stops[b]-x))b=i});snap(cur=b)};
+    knob.addEventListener('pointermove',move);knob.addEventListener('pointerup',up)});
+  knob.addEventListener('keydown',e=>{if(e.key==='ArrowRight')snap(cur=Math.min(3,cur+1));if(e.key==='ArrowLeft')snap(cur=Math.max(0,cur-1))});
+
+  /* 2 · portrait thumbnails */
+  const big=[...document.querySelectorAll('#por .frame>img')], th=[...document.querySelectorAll('.thumbs button')];
+  th.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;big.forEach((m,k)=>m.classList.toggle('on',k===i));th.forEach((t,k)=>t.classList.toggle('on',k===i))}));
+
+})();
+</script>
+</body>
+</html>
