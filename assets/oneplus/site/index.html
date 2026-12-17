@@ -72,7 +72,7 @@ img{display:block;max-width:none}
 #pow .txt{left:740px;top:150px}
 #pow .title{white-space:nowrap}
 
-#prod{margin-top:40px;position:relative;z-index:2}
+#prodW{margin-top:-4px;position:relative;z-index:2;background:#fff}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
 </style>
@@ -109,9 +109,11 @@ img{display:block;max-width:none}
       <div class="frame">
         <img class="on" src="assets/p1.jpg" alt="Portrait of a young man in a beanie">
         <img class="p2" src="assets/p2.jpg" alt="Portrait of a young man against a slatted wall">
+        <img src="assets/p3.jpg" alt="Portrait of a woman shielding her eyes on a beach">
         <div class="thumbs">
           <button class="on" data-i="0" aria-label="Portrait 1"><img src="assets/p1.jpg" alt=""></button>
           <button data-i="1" aria-label="Portrait 2"><img src="assets/p2.jpg" alt=""></button>
+          <button data-i="2" aria-label="Portrait 3"><img src="assets/p3.jpg" alt=""></button>
         </div>
       </div>
     </section>
@@ -144,7 +146,7 @@ img{display:block;max-width:none}
     </section>
   </div>
 
-  <img id="prod" class="shot fade" src="assets/products.jpg" alt="OnePlus phones listed on Amazon with prices and Add to Cart buttons">
+  <div id="prodW"><img id="prod" class="shot fade" src="assets/products.jpg" alt="OnePlus phones listed on Amazon with prices and Add to Cart buttons"></div>
 </div>
 <script>
 (function(){
@@ -158,7 +160,7 @@ img{display:block;max-width:none}
     e.target.classList.add('in');
     const v=e.target.querySelector('video.av'); if(v)setTimeout(()=>{v.currentTime=0;v.play().catch(()=>{})},350);
     io.unobserve(e.target);
-  }),{threshold:.3});
+  }),{threshold:0,rootMargin:'0px 0px -18% 0px'});
   document.querySelectorAll('.fade:not(.in)').forEach(el=>io.observe(el));
 
   /* 1 · zoom slider */
