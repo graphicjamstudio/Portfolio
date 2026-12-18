@@ -103,21 +103,21 @@ window.PORTFOLIO = {
   leadEndpoint: "/api/lead",
 
   // Dock tools (left side of the shelf). Clicking one opens its splash screen.
-  // icon = your exported SVG · bg = splash colour · level = how well you know it (0–100)
+  // icon = your exported SVG · bg = splash colour · daily = how much you use it day to day (0–100)
   tools: [
-    { name: "Figma", icon: "assets/icons/figma.svg", bg: "#ff7361", level: 70,
+    { name: "Figma", icon: "assets/icons/figma.svg", bg: "#ff7361", daily: 70,
       tagline: "Interface design & prototyping",
       about: "A collaborative design tool for websites and apps. I use it to wireframe, design screens, build design systems and make clickable prototypes." },
-    { name: "After Effects", icon: "assets/icons/after-effects.svg", bg: "#9999ff", level: 75,
+    { name: "After Effects", icon: "assets/icons/after-effects.svg", bg: "#9999ff", daily: 75,
       tagline: "Motion graphics & visual effects",
       about: "Adobe's animation and compositing software. I use it for motion graphics, UI animations, title sequences and explainer videos." },
-    { name: "Photoshop", icon: "assets/icons/photoshop.svg", bg: "#31a8ff", level: 70,
+    { name: "Photoshop", icon: "assets/icons/photoshop.svg", bg: "#31a8ff", daily: 70,
       tagline: "Image editing & compositing",
       about: "Adobe's image editor. I use it for retouching, photo manipulation, compositing and preparing visuals for web and social." },
-    { name: "Illustrator", icon: "assets/icons/illustrator.svg", bg: "#ff9a00", level: 70,
+    { name: "Illustrator", icon: "assets/icons/illustrator.svg", bg: "#ff9a00", daily: 70,
       tagline: "Vector graphics & illustration",
       about: "Adobe's vector design software. I use it to create icons, logos, illustrations and graphics that stay sharp at any size." },
-    { name: "Blender", icon: "assets/icons/blender.svg", bg: "#e97601", level: 20,
+    { name: "Blender", icon: "assets/icons/blender.svg", bg: "#e97601", daily: 20,
       tagline: "3D modelling & rendering",
       about: "Free, open-source 3D software for modelling, lighting, animation and rendering. I'm learning it for product renders and 3D motion." }
   ],

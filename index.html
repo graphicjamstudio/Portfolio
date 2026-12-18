@@ -883,18 +883,18 @@ function openFile(p, f, i) {
   if (f.type === 'pdf') return openWin(id, {slot:'viewer', cascade:true, depth:1, viewer:true, title, icon, color:f.color || '#ff8a7a', w:f.width || 760, h:f.height || 560, render:(sc, el) => pdfBody(sc, el, f, p.name)});
   return openWin(id, {slot:'viewer', depth:1, viewer:true, title, icon, color:f.color || '#ebe1d8', w:f.width || 730, h:f.height || 500, white:true, render: sc => scrollBody(sc, f, p.name)});
 }
-// Software splash screen: icon panel + what the app does + a skill meter that fills like a loading bar
+// Software splash screen: icon panel + what the app does + a daily-use meter that fills like a loading bar
 const openTool = t => openWin('t-' + slug(t.name), {slot:'splash', title:t.name, color:t.bg, w:560, h:300, white:true, bare:true, noGrip:true, noScroll: !PHONE,
   render: sc => {
-    const lv = Math.max(0, Math.min(100, +t.level || 0));
+    const lv = Math.max(0, Math.min(100, +(t.daily ?? t.level) || 0));
     const d = document.createElement('div'); d.className = 'spl';
     d.innerHTML = `<div class="side" style="background:${esc(t.bg)}">${t.icon ? `<img src="${esc(t.icon)}" alt="">` : ''}</div>
       <div class="main"><h2></h2><div class="tag"></div><p></p>
-        <div class="lvl"><div class="row"><span>How well I know it</span><span class="pct">0%</span></div>
-          <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv}" aria-label="${esc(t.name)} skill level"><b></b></div>
+        <div class="lvl"><div class="row"><span>How much I use it day to day</span><span class="pct">0%</span></div>
+          <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv}" aria-label="How much I use ${esc(t.name)} day to day"><b></b></div>
           <small></small></div></div>`;
     $('h2', d).textContent = t.name; $('.tag', d).textContent = t.tagline || ''; $('p', d).textContent = t.about || '';
-    $('small', d).textContent = lv >= 80 ? 'Expert' : lv >= 60 ? 'Advanced' : lv >= 40 ? 'Intermediate' : 'Learning';
+    $('small', d).textContent = lv >= 80 ? 'Part of every workday' : lv >= 60 ? 'Most days' : lv >= 40 ? 'Every week' : lv >= 20 ? 'Now and then' : 'Occasionally';
     sc.appendChild(d);
     const bar = $('.meter b', d), pct = $('.pct', d);
     const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
