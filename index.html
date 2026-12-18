@@ -80,7 +80,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .spl .side::after{content:"";position:absolute;inset:auto -30px -60px auto;width:170px;height:170px;border-radius:50%;border:2px solid rgba(0,0,0,.18)}
 .spl .main{padding:26px 26px 24px;display:flex;flex-direction:column;gap:10px;color:var(--text)}
 .spl h2{margin:0 40px 0 0;font-size:30px;line-height:1.05;font-weight:700;color:#000}
-.spl .tag{font-size:14px;font-weight:600;color:var(--blue)}
+.spl .tag{font-size:14px;font-weight:600;color:var(--blue);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.spl .yrs{font-style:normal;font-size:12px;font-weight:700;color:#000;background:var(--gold);border:1.5px solid #000;border-radius:4px;padding:1px 7px;white-space:nowrap}
 .spl p{margin:0;font-size:15px;line-height:1.4}
 .lvl{margin-top:auto;padding-top:8px}
 .lvl .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#000;margin-bottom:6px}
@@ -883,18 +884,18 @@ function openFile(p, f, i) {
   if (f.type === 'pdf') return openWin(id, {slot:'viewer', cascade:true, depth:1, viewer:true, title, icon, color:f.color || '#ff8a7a', w:f.width || 760, h:f.height || 560, render:(sc, el) => pdfBody(sc, el, f, p.name)});
   return openWin(id, {slot:'viewer', depth:1, viewer:true, title, icon, color:f.color || '#ebe1d8', w:f.width || 730, h:f.height || 500, white:true, render: sc => scrollBody(sc, f, p.name)});
 }
-// Software splash screen: icon panel + what the app does + a daily-use meter that fills like a loading bar
-const openTool = t => openWin('t-' + slug(t.name), {slot:'splash', title:t.name, color:t.bg, w:560, h:300, white:true, bare:true, noGrip:true, noScroll: !PHONE,
+// Software splash screen: icon panel + what I use the app for + a 'love' meter that fills like a loading bar
+const openTool = t => openWin('t-' + slug(t.name), {slot:'splash', title:t.name, color:t.bg, w:560, h:330, white:true, bare:true, noGrip:true, noScroll: !PHONE,
   render: sc => {
-    const lv = Math.max(0, Math.min(100, +(t.daily ?? t.level) || 0));
+    const lv = Math.max(0, Math.min(100, +(t.love ?? t.level) || 0));
     const d = document.createElement('div'); d.className = 'spl';
     d.innerHTML = `<div class="side" style="background:${esc(t.bg)}">${t.icon ? `<img src="${esc(t.icon)}" alt="">` : ''}</div>
-      <div class="main"><h2></h2><div class="tag"></div><p></p>
-        <div class="lvl"><div class="row"><span>How much I use it day to day</span><span class="pct">0%</span></div>
-          <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv}" aria-label="How much I use ${esc(t.name)} day to day"><b></b></div>
+      <div class="main"><h2></h2><div class="tag"><span></span>${t.years ? `<em class="yrs">${+t.years} years</em>` : ''}</div><p></p>
+        <div class="lvl"><div class="row"><span>How much I love it</span><span class="pct">0%</span></div>
+          <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv}" aria-label="How much I love ${esc(t.name)}"><b></b></div>
           <small></small></div></div>`;
-    $('h2', d).textContent = t.name; $('.tag', d).textContent = t.tagline || ''; $('p', d).textContent = t.about || '';
-    $('small', d).textContent = lv >= 80 ? 'Part of every workday' : lv >= 60 ? 'Most days' : lv >= 40 ? 'Every week' : lv >= 20 ? 'Now and then' : 'Occasionally';
+    $('h2', d).textContent = t.name; $('.tag span', d).textContent = t.tagline || ''; $('p', d).textContent = t.about || '';
+    $('small', d).textContent = lv >= 90 ? 'Absolute favourite' : lv >= 80 ? 'Love working in it' : lv >= 60 ? 'Really enjoy it' : lv >= 40 ? 'Like it' : 'Getting into it';
     sc.appendChild(d);
     const bar = $('.meter b', d), pct = $('.pct', d);
     const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;

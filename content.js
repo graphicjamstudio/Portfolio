@@ -103,23 +103,23 @@ window.PORTFOLIO = {
   leadEndpoint: "/api/lead",
 
   // Dock tools (left side of the shelf). Clicking one opens its splash screen.
-  // icon = your exported SVG · bg = splash colour · daily = how much you use it day to day (0–100)
+  // icon = your exported SVG · bg = splash colour · years = years using it · love = how much you love it (0–100)
   tools: [
-    { name: "Figma", icon: "assets/icons/figma.svg", bg: "#ff7361", daily: 70,
+    { name: "Figma", icon: "assets/icons/figma.svg", bg: "#ff7361", years: 6, love: 90,
       tagline: "Interface design & prototyping",
-      about: "A collaborative design tool for websites and apps. I use it to wireframe, design screens, build design systems and make clickable prototypes." },
-    { name: "After Effects", icon: "assets/icons/after-effects.svg", bg: "#9999ff", daily: 75,
+      about: "My main workspace for UI/UX. I use it to wireframe, design websites and apps, build design systems and prototype interactions before handing them to developers." },
+    { name: "After Effects", icon: "assets/icons/after-effects.svg", bg: "#9999ff", years: 8, love: 85,
       tagline: "Motion graphics & visual effects",
-      about: "Adobe's animation and compositing software. I use it for motion graphics, UI animations, title sequences and explainer videos." },
-    { name: "Photoshop", icon: "assets/icons/photoshop.svg", bg: "#31a8ff", daily: 70,
+      about: "Where my designs start to move. I animate UI interactions, product launches and brand videos, like the charging and RAM animations for the OnePlus 11 store page on Amazon." },
+    { name: "Photoshop", icon: "assets/icons/photoshop.svg", bg: "#31a8ff", years: 10, love: 80,
       tagline: "Image editing & compositing",
-      about: "Adobe's image editor. I use it for retouching, photo manipulation, compositing and preparing visuals for web and social." },
-    { name: "Illustrator", icon: "assets/icons/illustrator.svg", bg: "#ff9a00", daily: 70,
+      about: "My go-to for imagery. I retouch and composite product and campaign visuals, and prepare images for websites, such as the Glow & Lovely InstaGlow page." },
+    { name: "Illustrator", icon: "assets/icons/illustrator.svg", bg: "#ff9a00", years: 10, love: 90,
       tagline: "Vector graphics & illustration",
-      about: "Adobe's vector design software. I use it to create icons, logos, illustrations and graphics that stay sharp at any size." },
-    { name: "Blender", icon: "assets/icons/blender.svg", bg: "#e97601", daily: 20,
+      about: "Where I build with vectors. I create logos, icons, illustrations and brand graphics, and prepare clean assets for my design and motion work." },
+    { name: "Blender", icon: "assets/icons/blender.svg", bg: "#e97601", years: 4, love: 60,
       tagline: "3D modelling & rendering",
-      about: "Free, open-source 3D software for modelling, lighting, animation and rendering. I'm learning it for product renders and 3D motion." }
+      about: "My space for 3D. I model, light and render products and scenes to add depth to my motion and design work." }
   ],
 
   // Sections in the Projects window, top to bottom. A section with no projects is hidden.
@@ -158,7 +158,7 @@ window.PORTFOLIO = {
       ]
     },
     {
-      name: "Render",
+      name: "Render Clinic",
       group: "recent",   // "recent", "older" or "way older"
       files: [
         { type: "doc", name: "About project.txt", width: 460, height: 560, body: [
@@ -191,8 +191,8 @@ window.PORTFOLIO = {
           "assets/render-clinic/case-6.jpg",
           "assets/render-clinic/case-7.jpg"
         ]},
-        { type: "scroll", name: "Desktop design", title: "Render — Desktop design", image: "assets/render-clinic/desktop.jpg" },
-        { type: "scroll", name: "Mobile design", title: "Render — Mobile design", image: "assets/render-clinic/mobile.jpg", width: 420, height: 680 }
+        { type: "scroll", name: "Desktop design", title: "Render Clinic — Desktop design", image: "assets/render-clinic/desktop.jpg" },
+        { type: "scroll", name: "Mobile design", title: "Render Clinic — Mobile design", image: "assets/render-clinic/mobile.jpg", width: 420, height: 680 }
       ]
     },
     {
