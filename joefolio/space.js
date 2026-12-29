@@ -35,7 +35,8 @@ panel(-9,-1,3,2,8,'#ffd2a8',6);       // warm side strip
 panel(4,-6,7,9,1.2,'#ffffff',3);      // low strip
 panel(2.5,1.5,11,1.1,7,'#ffffff',2.2);// front strip, slides across the faces on tilt
 panel(0,3,-9,12,4,'#cfd9ff',4);       // back rim
-const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(studio,.025).texture;
+const reflections=r=>new THREE.PMREMGenerator(r).fromScene(studio,.025).texture;
+scene.environment=reflections(renderer);
 const key=new THREE.DirectionalLight(0xffffff,2.1); key.position.set(-.5,1,1.2); scene.add(key);
 
 // Faint dust gives the black some depth.
@@ -44,9 +45,9 @@ const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',n
 
 const items=[...main.querySelectorAll('.item')].map((el,i)=>({el,i,stage:el.querySelector('.stage'),cfg:SET[el.dataset.m],g:new THREE.Group(),tx:0,ty:0,rx:0,ry:0,vx:0,vy:0,lift:0,on:false,x:null}));
 items.forEach(o=>{o.g.visible=false;scene.add(o.g)});
-let W=1,H=1,camZ=1;
+let W=1,H=1,camZ=1,paused=false;
 function size(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;camZ=H/2/Math.tan(FOV*D/2);cam.far=camZ*6;cam.updateProjectionMatrix();dust.scale.set(W,H,camZ*.6)}
-addEventListener('resize',size); size();
+addEventListener('resize',()=>{size();if(paused)renderer.render(scene,cam)}); size();
 
 // Flat faces mirror a single point of the studio. Leaning their normals outwards slightly gives a gradient, like a softly domed surface.
 function dome(src){const geo=src.toNonIndexed(),p=geo.attributes.position,n=geo.attributes.normal,v=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
@@ -96,8 +97,37 @@ function frame(now){
   renderer.render(scene,cam);raf=requestAnimationFrame(frame);
 }
 let running=false;
+
+// The logo in the pop-up's header: a small scene of its own, with the same lights and the same tilt.
+let mini,miniRaf=0;
+function openLogo(name,canvas){
+  if(!mini){
+    const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(devicePixelRatio,2));
+    const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(FOV,1,.1,50);c.position.z=5.4;s.add(key.clone());
+    mini={r,s,c,env:reflections(r),tx:0,ty:0,x:0,y:0};
+    canvas.addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();mini.tx=((e.clientY-b.top)/b.height*2-1)*MAX_TILT;mini.ty=((e.clientX-b.left)/b.width*2-1)*MAX_TILT});
+    canvas.addEventListener('pointerleave',()=>{mini.tx=mini.ty=0});
+  }
+  closeLogo();
+  const o=items.find(q=>q.el.dataset.m===name);if(!o)return;
+  const g=new THREE.Group(),b=canvas.getBoundingClientRect();mini.r.setSize(b.width,b.height,false);mini.s.add(g);mini.g=g;let ready=false;
+  const t0=performance.now();
+  const tick=now=>{
+    if(!ready&&o.g.children[0]){const m=o.g.children[0].clone();m.traverse(q=>{if(q.isMesh){q.material=q.material.clone();q.material.envMap=mini.env}});g.add(m);ready=true;
+      const box=new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());g.scale.setScalar(2.02/Math.max(box.x,box.y))}
+    mini.x+=(mini.tx-mini.x)*.12;mini.y+=(mini.ty-mini.y)*.12;const t=(now-t0)/1000,e=still?0:Math.max(0,1-t/.9)**3;
+    g.rotation.set(o.cfg.rx*D+mini.x,o.cfg.ry*D+mini.y+(still?0:Math.sin(t*.7)*5*D)-e*1.6,0);
+    mini.r.render(mini.s,mini.c);miniRaf=requestAnimationFrame(tick)};
+  miniRaf=requestAnimationFrame(tick);
+}
+function closeLogo(){cancelAnimationFrame(miniRaf);if(mini?.g){mini.s.remove(mini.g);mini.g.traverse(q=>q.isMesh&&q.material.dispose());mini.g=null}}
+const settled=()=>items.every(o=>o.g.visible&&performance.now()-o.born>1200);
 return {
+  openLogo,closeLogo,
+  // While a pop-up is open the space behind it holds still, which keeps the blur cheap.
+  pause(){paused=true;const wait=()=>{if(!paused||!running)return;if(settled())cancelAnimationFrame(raf);else setTimeout(wait,200)};wait()},
+  resume(){if(!paused)return;paused=false;if(running){cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame)}},
   start(){if(running)return;running=true;size();last=performance.now();items.forEach(o=>{o.x=null;o.born=last+o.i*90});raf=requestAnimationFrame(frame)},
-  stop(){running=false;cancelAnimationFrame(raf)}
+  stop(){running=false;paused=false;cancelAnimationFrame(raf)}
 };
 }

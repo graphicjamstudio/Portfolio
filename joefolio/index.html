@@ -22,7 +22,7 @@
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="resume" href="Silas_Joe_Peter_Resume.pdf" target="_blank" rel="noopener"><span aria-hidden="true"></span>Resume</a>
+  <a class="resume" href="#resume" aria-haspopup="dialog"><span aria-hidden="true"></span>Resume</a>
 </header>
 
 <main>
@@ -50,18 +50,18 @@
     <div class="space" id="space">
       <h2 class="group">Recents</h2>
       <div class="row">
-        <article class="item" data-m="brwn"><div class="stage"></div><div class="cap"><h3>BRWN Factor</h3><p>Website design</p></div></article>
-        <article class="item" data-m="render-clinic"><div class="stage"></div><div class="cap"><h3>Render Clinic</h3><p>Website redesign</p></div></article>
-        <article class="item" data-m="agrixe"><div class="stage"></div><div class="cap"><h3>AgriXe</h3><p>Pitch design</p></div></article>
+        <a class="item" href="#brwn" data-m="brwn" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>BRWN Factor</strong><span>Website design</span></span></a>
+        <a class="item" href="#render-clinic" data-m="render-clinic" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>Render Clinic</strong><span>Website redesign</span></span></a>
+        <a class="item" href="#agrixe" data-m="agrixe" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>AgriXe</strong><span>Pitch design</span></span></a>
       </div>
       <h2 class="group">Older</h2>
       <div class="row">
-        <article class="item" data-m="arcon"><div class="stage"></div><div class="cap"><h3>ARCON</h3><p>Website revamp</p></div></article>
-        <article class="item" data-m="cfs"><div class="stage"></div><div class="cap"><h3>Centre for Sight</h3><p>Website redesign proposal</p></div></article>
-        <article class="item" data-m="oneplus"><div class="stage"></div><div class="cap"><h3>OnePlus</h3><p>Amazon brand store page</p></div></article>
-        <article class="item" data-m="fable"><div class="stage"></div><div class="cap"><h3>Fable</h3><p>Landing page</p></div></article>
-        <article class="item" data-m="glow-lovely"><div class="stage"></div><div class="cap"><h3>Glow &amp; Lovely</h3><p>Product landing page</p></div></article>
-        <article class="item" data-m="hccb"><div class="stage"></div><div class="cap"><h3>HCCB</h3><p>Products page design</p></div></article>
+        <a class="item" href="#arcon" data-m="arcon" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>ARCON</strong><span>Website revamp</span></span></a>
+        <a class="item" href="#cfs" data-m="cfs" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>Centre for Sight</strong><span>Website redesign proposal</span></span></a>
+        <a class="item" href="#oneplus" data-m="oneplus" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>OnePlus</strong><span>Amazon brand store page</span></span></a>
+        <a class="item" href="#fable" data-m="fable" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>Fable</strong><span>Landing page</span></span></a>
+        <a class="item" href="#glow-lovely" data-m="glow-lovely" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>Glow &amp; Lovely</strong><span>Product landing page</span></span></a>
+        <a class="item" href="#hccb" data-m="hccb" draggable="false" aria-haspopup="dialog"><span class="stage"></span><span class="cap"><strong>HCCB</strong><span>Products page design</span></span></a>
       </div>
     </div>
     <p id="msg" role="status">Loading projects…</p>
@@ -79,6 +79,36 @@
     </div>
   </section>
 </main>
+<!-- Project pop-up, filled from projects.js -->
+<dialog id="pop" aria-labelledby="pop-title">
+  <div class="panel">
+    <div class="pop-head">
+      <canvas class="pop-logo" id="pop-logo" aria-hidden="true"></canvas><img class="pop-logo" id="pop-icon" src="assets/resume-icon.webp" alt="" loading="lazy" hidden>
+      <div class="pop-text"><h2 id="pop-title" tabindex="-1"></h2><p id="pop-desc"></p></div>
+      <button class="btn pop-dl" id="pop-dl" aria-haspopup="dialog" hidden><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.500 7L8 10.500 11.500 7M2.500 14h11"/></svg>Download</button>
+      <button class="pop-close" id="pop-close" aria-label="Close project"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    </div>
+    <div class="pop-bar" id="pop-bar"><div class="pop-tabs" id="pop-tabs" role="tablist" aria-label="Project content"></div><a class="pop-live" id="pop-live" target="_blank" rel="noopener"><i></i>Visit website</a></div>
+    <div class="pop-window" id="pop-window" role="tabpanel" tabindex="0"></div>
+  </div>
+</dialog>
+<!-- Resume download: the details are optional and go to functions/api/lead.js -->
+<dialog id="dl" aria-labelledby="dl-title">
+  <form class="panel" id="dl-form" novalidate>
+    <div class="dl-head"><h2 id="dl-title">Download resume</h2><button class="pop-close" type="button" id="dl-close" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+    <div id="dl-fields">
+      <p>If you would like me to follow up, please leave your email or phone number. This is completely optional.</p>
+      <label for="dl-name">Your name <span>(optional)</span></label>
+      <input id="dl-name" name="who" autocomplete="name" maxlength="80">
+      <label for="dl-contact">Email or phone <span>(optional)</span></label>
+      <input id="dl-contact" name="contact" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@company.com" aria-describedby="dl-err">
+      <p class="dl-err" id="dl-err" role="alert"></p>
+      <div class="dl-btns"><button class="btn" type="submit">Share and download</button><button class="btn plain" type="button" id="dl-skip">Just download</button></div>
+      <small>Only I see these details. They are never shared or added to a mailing list.</small>
+    </div>
+    <p id="dl-done" role="status" hidden>Thank you. Your download should start now.</p>
+  </form>
+</dialog>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module" src="app.js"></script>
 </body>

@@ -1,20 +1,42 @@
-// Tabs: each view has its own address (#about, #projects, #contact), so back, forward and shared links work.
+// Tabs: each view has its own address (#about, #projects, #contact) and so does each project (#oneplus),
+// so back, forward and shared links work.
+import projects from './projects.js';
+import { openProject, closeProject } from './popup.js';
+// The resume opens in the same pop-up, over whichever tab is showing.
+const resume = { title: 'Resume', desc: 'Silas Joe Peter, UI/UX and Motion Graphic Designer', file: 'Silas_Joe_Peter_Resume.pdf',
+  tabs: [{ label: 'Resume', kind: 'sheet', images: [['work/resume/page-1.jpg', 1653, 2339]] }] };
 const views = ['about', 'projects', 'contact'];
 const el = id => document.getElementById('v-' + id);
-let space, first = true;
+let space, view, project, fromGrid = false;
 
 function show() {
-  const id = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'about';
-  document.body.dataset.view = id;
-  for (const v of views) { el(v).hidden = v !== id; el(v).classList.toggle('in', v === id); }
-  document.querySelectorAll('nav a').forEach(a =>
-    a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (!first) scrollTo(0, 0);
-  first = false;
-  if (id === 'projects') load().then(s => document.body.dataset.view === 'projects' && s?.start());
-  else space?.stop();
-  if (id === 'about') setTimeout(roll, 1200);
+  const hash = location.hash.slice(1);
+  const next = hash === 'resume' || Object.hasOwn(projects, hash) ? hash : null;
+  const id = next === 'resume' ? view || 'about' : next ? 'projects' : views.includes(hash) ? hash : 'about';
+  if (id !== view) {
+    const first = !view;
+    view = document.body.dataset.view = id;
+    for (const v of views) { el(v).hidden = v !== id; el(v).classList.toggle('in', v === id); }
+    document.querySelectorAll('nav a').forEach(a =>
+      a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    if (!first) scrollTo(0, 0);
+    if (id === 'projects') load().then(s => view === 'projects' && s?.start());
+    else space?.stop();
+    if (id === 'about') setTimeout(roll, 1200);
+  }
+  if (next !== project) {
+    project = next;
+    if (next) {
+      openProject(next, next === 'resume' ? resume : projects[next]);
+      if (next === 'resume') space?.pause();
+      else load().then(s => { if (project === next && s) { s.openLogo(next, document.getElementById('pop-logo')); s.pause(); } });
+    } else { closeProject(); space?.closeLogo(); space?.resume(); fromGrid = false; }
+  }
 }
+
+// Closing goes back to the grid. Opened from the grid, that is one step back in the history.
+document.addEventListener('click', e => { if (e.target.closest('.item, .resume')) fromGrid = true; });
+addEventListener('project-close', () => { if (fromGrid) history.back(); else location.hash = view; });
 
 // The 3D scene is only fetched when needed, or quietly once the first page has settled.
 let loading;
