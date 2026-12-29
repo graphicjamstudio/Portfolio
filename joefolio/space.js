@@ -14,7 +14,7 @@ const SET={
  'cfs':{rx:10,ry:20,size:0.95,depth:-0.08,mat:{metalness:0,envMapIntensity:.38,roughness:.22,clearcoat:1}},
  'oneplus':{rx:10,ry:24,size:0.78,depth:0.05,mat:{metalness:0,envMapIntensity:.38,roughness:.22,clearcoat:1}},
  'fable':{rx:12,ry:-24,size:0.87,depth:-0.05,mat:{metalness:0,envMapIntensity:.38,roughness:.22,clearcoat:1}},
- 'glow-lovely':{rx:8,ry:-24,size:0.71,depth:0.1,mat:{metalness:0,envMapIntensity:.38,roughness:.22,clearcoat:1}},
+ 'glow-lovely':{rx:8,ry:-24,size:0.71,depth:0.1,tint:{'GL pink':'#ff1673'},glow:.3,mat:{metalness:0,envMapIntensity:.42,roughness:.22,clearcoat:1}},
  'hccb':{rx:8,ry:22,size:0.75,depth:0,mat:{metalness:0,envMapIntensity:.38,roughness:.22,clearcoat:1}},
 };
 export function createSpace(){
@@ -56,7 +56,7 @@ function dome(src){const geo=src.toNonIndexed(),p=geo.attributes.position,n=geo.
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(n,i);const k=.2*Math.abs(v.z);v.x+=p.getX(i)*k;v.y+=p.getY(i)*k;v.normalize();n.setXYZ(i,v.x,v.y,v.z)}return geo}
 const loader=new GLTFLoader();
 Promise.all(items.map(o=>loader.loadAsync('models/'+o.el.dataset.m+'.glb').then(r=>{
-  r.scene.traverse(c=>{if(!c.isMesh)return;c.geometry.computeBoundingBox();const bb=c.geometry.boundingBox;c.geometry.userData.mid=(bb.min.z+bb.max.z)/2;c.geometry=dome(c.geometry);c.material=new THREE.MeshPhysicalMaterial({color:c.material.color,clearcoatRoughness:.06,envMap:scene.environment,...o.cfg.mat})});
+  r.scene.traverse(c=>{if(!c.isMesh)return;c.geometry.computeBoundingBox();const bb=c.geometry.boundingBox;c.geometry.userData.mid=(bb.min.z+bb.max.z)/2;c.geometry=dome(c.geometry);const col=o.cfg.tint?.[c.material.name]?new THREE.Color(o.cfg.tint[c.material.name]):c.material.color;c.material=new THREE.MeshPhysicalMaterial({color:col,emissive:col,emissiveIntensity:o.cfg.glow||0,clearcoatRoughness:.06,envMap:scene.environment,...o.cfg.mat})});
   r.scene.position.set(0,0,0);o.g.add(r.scene);o.g.visible=true;o.born=performance.now()+o.i*90
 }))).then(()=>msg.remove()).catch(e=>{msg.textContent='The 3D logos could not load. Please refresh the page.';console.error(e)});
 
