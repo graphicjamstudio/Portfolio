@@ -122,9 +122,11 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
 .cue{left:50%;top:auto!important;bottom:calc(34*var(--u));transform:translateX(-50%);display:grid;place-items:center;width:48px;height:44px;border:0;background:none;color:#a5a5a5;cursor:pointer;transition:opacity .4s,color .2s}
 .cue:hover{color:#fff}.cue svg{animation:cue 2.4s ease-in-out infinite}.deep .cue{opacity:0}
 @keyframes cue{50%{transform:translateY(6px)}}
-.more{position:relative;width:calc(938*var(--u));margin:0 auto;padding:0 0 calc(120*var(--u))}
-.more hr{width:calc(1058*var(--u));margin:0 calc(-60*var(--u)) calc(48*var(--u));border:0;height:1px;background:linear-gradient(90deg,#ffffff00,#ffffff8c 12%,#ffffff8c 88%,#ffffff00)}
-.me{display:grid;grid-template-columns:calc(286*var(--u)) minmax(0,1fr);gap:calc(40*var(--u));align-items:center}
+/* The divider sits midway between the stat cards and the profile card: --gap above it and below it */
+.hero{height:clamp(calc(720*var(--u)),100svh,calc(900*var(--u)))}
+.more{--gap:calc(clamp(360*var(--u),50svh,450*var(--u)) - 289*var(--u));position:relative;width:calc(938*var(--u));margin:calc(-29*var(--u)) auto 0;padding:0 0 calc(120*var(--u))}
+.more hr{width:calc(1058*var(--u));margin:0 calc(-60*var(--u)) var(--gap);border:0;height:1px;background:linear-gradient(90deg,#ffffff00,#ffffff8c 12%,#ffffff8c 88%,#ffffff00)}
+.me{display:grid;grid-template-columns:calc(286*var(--u)) minmax(0,1fr);gap:calc(40*var(--u));align-items:start}
 .more .profile{width:auto;height:auto;gap:0;padding:calc(24*var(--u))}
 .profile img{position:relative;display:block;width:100%;aspect-ratio:1/1.03;object-fit:cover;object-position:50% 38%;border-radius:calc(8*var(--u))}
 .more .profile h2{display:block;margin-top:calc(28*var(--u));font-size:calc(20*var(--u));letter-spacing:.01em;text-transform:none;color:#fff}
@@ -220,7 +222,7 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
  .hero h1,.contact h1{transform:none}
  .hero>*,.contact>*{position:relative;left:auto;top:auto;transform:none;margin:0}
  .hero .star,.contact .star{position:absolute}
- .s1{left:26px;top:96px}  .hero .s2,.contact .s2,.hero .t2,br.d{display:none}.t1{left:calc(100% - 70px);top:130px}
+ .s1{left:26px;top:96px}  .hero .s2,.contact .s2,.hero .t2,br.d{display:none}.t1{left:calc(100% - 70px);top:88px}
  .links{font-size:16px;gap:18px}.ic i{display:none}.links a{min-height:44px}
  .hero h1,.contact h1{font-size:clamp(40px,12vw,84px);margin-top:6px}
  .hello{font-size:clamp(16px,4.900vw,24px);margin-top:14px;gap:6px}.name{gap:5px;height:calc(1.1em + 7px)}
@@ -233,7 +235,8 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
  .item:nth-child(even){translate:0 24px}
  #msg{bottom:84px}
  .cue{display:none}
- .more{width:auto;max-width:500px;padding:8px 20px 120px}.more hr{width:auto;margin:0 0 36px}
+ .hero{height:auto;min-height:0;padding-bottom:52px}
+ .more{--gap:52px;width:auto;max-width:500px;margin-top:0;padding:0 20px 120px}.more hr{width:auto;margin:0 0 var(--gap)}
  .me{grid-template-columns:minmax(0,1fr);gap:36px}.more .profile{padding:18px}.profile img{aspect-ratio:1/1.08}
  .story{gap:26px}.photos-title{margin:56px 0 18px}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  #photo figure{padding:76px 14px 84px}#photo figure img{max-height:100%}#photo-close{top:16px;right:16px}#photo-prev,#photo-next{top:auto;bottom:20px}#photo-prev{left:calc(50% - 52px)}#photo-next{right:calc(50% - 52px)}
