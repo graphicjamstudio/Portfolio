@@ -62,7 +62,19 @@ header>*::after,.card::after{content:"";position:absolute;inset:-1px;border-radi
 .links{transform:translateX(-50%);margin-top:calc(-178*var(--u));display:flex;gap:calc(18*var(--u));font-weight:400;font-size:calc(18*var(--u));line-height:1.1;color:var(--dim)}
 .links a{display:flex;align-items:center;gap:calc(6*var(--u));transition:color .25s}
 i{flex:none;width:calc(20*var(--u));height:calc(20*var(--u));background:url(assets/link-arrow.svg) 0 0/100% 100%;transition:transform .3s}
-.links a:hover{color:#fff}.links a:hover i,.card:hover i{background-image:url(assets/link-arrow-on.svg);transform:translate(2px,-2px)}
+.links a:hover,.links a:focus-visible{color:#fff}
+/* 3D icon by default. On hover it shrinks away as the arrow flies in from the bottom left;
+   on leaving, the arrow flies out to the top right and the icon returns. */
+.ic{position:relative;flex:none;display:grid;place-items:center;width:calc(26*var(--u));height:calc(26*var(--u))}
+.ic img,.ic i{grid-area:1/1}
+.ic img{display:block;width:100%;height:100%;transition:transform .38s cubic-bezier(.3,.9,.3,1),opacity .3s}
+.ic i{background-image:url(assets/link-arrow-on.svg);opacity:0;transform:translate(90%,-90%);transition:transform .34s cubic-bezier(.5,0,.8,.5),opacity .28s .04s}
+@media(hover:hover) and (min-width:821px){
+ .links a:hover .ic img,.links a:focus-visible .ic img{transform:scale(.3);opacity:0}
+ .links a:hover .ic i,.links a:focus-visible .ic i{opacity:1;transform:none;transition:none;animation:arrow-in .38s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes arrow-in{from{opacity:0;transform:translate(-90%,90%)}}
+.card:hover i{background-image:url(assets/link-arrow-on.svg);transform:translate(2px,-2px)}
 .hero h1,.contact h1{transform:translateX(-50%);margin-top:calc(-137*var(--u));font:400 calc(100*var(--u))/1.1 Quattrocento,Georgia,serif;letter-spacing:.01em;white-space:nowrap}
 .hello{transform:translateX(-50%);margin-top:calc(-7*var(--u));display:flex;gap:calc(8*var(--u));font-weight:400;font-size:calc(24*var(--u));line-height:1.1;text-transform:uppercase;white-space:nowrap}
 .name{display:flex;gap:calc(6*var(--u));height:calc(35*var(--u));border-bottom:1px solid #fff}
@@ -209,7 +221,7 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
  .hero>*,.contact>*{position:relative;left:auto;top:auto;transform:none;margin:0}
  .hero .star,.contact .star{position:absolute}
  .s1{left:26px;top:96px}  .hero .s2,.contact .s2,.hero .t2,br.d{display:none}.t1{left:calc(100% - 70px);top:130px}
- .links{font-size:16px;gap:16px}.links a{min-height:44px}
+ .links{font-size:16px;gap:18px}.ic i{display:none}.links a{min-height:44px}
  .hero h1,.contact h1{font-size:clamp(40px,12vw,84px);margin-top:6px}
  .hello{font-size:clamp(16px,4.900vw,24px);margin-top:14px;gap:6px}.name{gap:5px;height:calc(1.1em + 7px)}
  .cards,.contact .cards{flex-direction:column;gap:14px;width:100%;max-width:460px;margin-top:34px}
