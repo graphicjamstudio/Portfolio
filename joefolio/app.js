@@ -5,6 +5,7 @@ import { openProject, closeProject } from './popup.js';
 // The resume opens in the same pop-up, over whichever tab is showing.
 const resume = { title: 'Resume', desc: 'Silas Joe Peter, UI/UX and Motion Graphic Designer', file: 'Silas_Joe_Peter_Resume.pdf',
   tabs: [{ label: 'Resume', kind: 'sheet', images: [['work/resume/page-1.jpg', 1653, 2339]] }] };
+import { gridOn } from './grid.js';
 const views = ['about', 'projects', 'contact'];
 const el = id => document.getElementById('v-' + id);
 let space, view, project, fromGrid = false;
@@ -55,8 +56,12 @@ function roll() {
 name.addEventListener('pointerenter', roll);
 setInterval(() => document.body.dataset.view === 'about' && !document.hidden && roll(), 6000);
 
-addEventListener('hashchange', show);
+// The grid rests while it can't be seen: on Projects, behind a pop-up, or in a hidden tab.
+const grid = () => gridOn(view !== 'projects' && !project && !document.hidden);
+document.addEventListener('visibilitychange', grid);
+addEventListener('hashchange', () => { show(); grid(); });
 show();
+grid();
 addEventListener('load', () => setTimeout(() => import('./space.js').catch(() => {}), 1500));
 
 // The logo makes one full turn on hover, and once when the page opens.
