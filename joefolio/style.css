@@ -232,3 +232,11 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
  .doc{padding:26px 20px 36px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tw{opacity:.7}}
+/* Phones and touch screens have no hover, so photo captions sit below each photo */
+@media(max-width:820px),(hover:none){
+ .photos{row-gap:20px}
+ .photos a{aspect-ratio:auto;overflow:visible;border-radius:0;background:none}
+ .photos img{aspect-ratio:1;height:auto;border-radius:12px;background:#1a1a1a}
+ .photos a:hover img,.photos a:focus-visible img{transform:none}
+ .photos span{display:block;position:static;padding:9px 2px 0;background:none;font-size:14px;line-height:1.4;color:#c4c4c4;opacity:1}
+}
