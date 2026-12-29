@@ -1,7 +1,7 @@
 // The background grid (About and Contact). It is invisible until the pointer lights it up:
 // a soft glow follows the mouse, slightly behind it, and fades away when the mouse leaves.
 const WHITE = '205,222,232', CYAN = '40,205,245';
-const BRIGHTNESS = .7;   // overall strength of the lines
+const BRIGHTNESS = .49;  // overall strength of the lines
 const canvas = document.getElementById('grid'), c = canvas.getContext('2d'), lines = document.createElement('canvas');
 const m = { x: 0, y: 0, tx: 0, ty: 0, a: 0, on: 0 };
 let W, H, cell, raf = 0, last = 0, active = false;
