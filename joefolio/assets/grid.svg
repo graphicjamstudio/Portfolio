@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="616.2" height="437" viewBox="0 0 616.2 437" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_41" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="16" y="0" width="584" height="437">
+<path id="Union" opacity="0.7" d="M120.1 254C177.261 254 223.6 294.966 223.6 345.5C223.6 396.034 177.261 437 120.1 437C62.9385 437 16.6 396.034 16.6 345.5C16.6 294.966 62.9385 254 120.1 254ZM484.1 134C547.889 134 599.6 179.891 599.6 236.5C599.6 293.109 547.889 339 484.1 339C420.311 339 368.6 293.109 368.6 236.5C368.6 179.891 420.311 134 484.1 134ZM158.1 0C219.68 0 269.6 44.3238 269.6 99C269.6 153.676 219.68 198 158.1 198C96.5203 198 46.6 153.676 46.6 99C46.6 44.3238 96.5203 0 158.1 0Z" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_41)">
+<g id="Group 3" opacity="0.3">
+<line id="Line 87" x1="3.8743e-07" y1="68.5" x2="1.53804e-05" y2="411.5" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_2" x1="65" y1="88" x2="65" y2="392" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_3" x1="130" y1="121" x2="130" y2="359" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_4" x1="195" y1="88" x2="195" y2="392" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_5" x1="260" y1="88" x2="260" y2="392" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_6" x1="325" y1="63" x2="325" y2="417" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_7" x1="390" y1="63" x2="390" y2="417" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_8" x1="455" y1="63" x2="455" y2="417" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_9" x1="520" y1="63" x2="520" y2="417" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_10" x1="585" y1="79" x2="585" y2="401" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_11" x1="-42.4" y1="141.6" x2="628.6" y2="141.6" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_12" x1="-98.4" y1="206.6" x2="628.6" y2="206.6" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_13" x1="-42.4" y1="271.6" x2="628.6" y2="271.6" stroke-width="0.8" stroke="white"/>
+<line id="Line 87_14" x1="-94.4" y1="336.6" x2="628.6" y2="336.6" stroke-width="0.8" stroke="white"/>
+</g>
+</g>
+</g>
+</svg>

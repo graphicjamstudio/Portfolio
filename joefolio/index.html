@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silas Joe Peter, UI/UX Designer</title>
+<meta name="claude:search" content="Portfolio website of a UI/UX and motion graphic designer on a near-black ground with teal and amber glows. Three tabs: About, Projects with 3D brand logos floating in dark space, and Contact.">
+<meta name="description" content="Portfolio of Silas Joe Peter, UI/UX and Motion Graphic Designer based in Bangalore.">
+<meta name="theme-color" content="#040404">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/quattrocento.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="about">
+<div class="glows" aria-hidden="true"><img class="teal" src="assets/glow-teal.svg" alt=""><img class="amber" src="assets/glow-amber.svg" alt=""></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#about" aria-label="Silas Joe Peter, home">J</a>
+  <nav aria-label="Main">
+    <a href="#about" aria-current="page">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="resume" href="Silas_Joe_Peter_Resume.pdf" target="_blank" rel="noopener"><img src="assets/resume-arrow.svg" width="20" height="20" alt="">Resume</a>
+</header>
+
+<main>
+  <section class="view about" id="v-about" aria-labelledby="t-about">
+    <img class="star s1" src="assets/star-left.svg" alt=""><img class="star s2" src="assets/star-right.svg" alt="">
+    <span class="star tw t1"><img src="assets/star-twinkle.svg" alt=""></span><span class="star tw t2"><img src="assets/star-twinkle.svg" alt=""></span>
+    <img class="grid" src="assets/grid.svg" alt="">
+    <div class="links">
+      <a href="https://be.net/joe_skyblu" target="_blank" rel="noopener"><i></i>Behance</a>
+      <a href="https://www.linkedin.com/in/joe-peter/" target="_blank" rel="noopener"><i></i>LinkedIn</a>
+      <a href="mailto:joepeter08@gmail.com"><i></i>Email</a>
+    </div>
+    <h1 id="t-about">UI/UX Designer</h1>
+    <p class="hello"><span>Hello, I’m</span> <span class="name"><span class="w" data-t="Silas">Silas</span> <span class="w joe" data-t="Joe">Joe</span> <span class="w" data-t="Peter">Peter</span></span></p>
+    <div class="cards">
+      <article class="card"><h2><b>9+</b><span>Years of<br>Experience</span></h2><p>Worked with 5 different companies as a Graphic Designer, Motion Graphic Artist and a UI Designer</p></article>
+      <article class="card"><h2><b>35+</b><span>UI Design<br>Projects</span></h2><p>Worked in new projects, retainer projects and multiple pitches for different brands</p></article>
+      <article class="card"><h2><b>8+</b><span>Design Tools<br>to work with</span></h2><p>Proficient in the major Adobe<br class="d"> tools and Figma, and also exploring 3D software tools</p></article>
+    </div>
+  </section>
+
+  <!-- Projects: data-m is the model's file name in /models. Layout and stagger are in style.css, resting angle and finish in space.js. -->
+  <section class="view projects" id="v-projects" aria-labelledby="t-projects" hidden>
+    <h1 id="t-projects" class="sr">Projects</h1>
+    <div class="space" id="space">
+      <h2 class="group">Recents</h2>
+      <div class="row">
+        <article class="item" data-m="brwn"><div class="stage"></div><div class="cap"><h3>BRWN Factor</h3><p>Website design</p></div></article>
+        <article class="item" data-m="render-clinic"><div class="stage"></div><div class="cap"><h3>Render Clinic</h3><p>Website redesign</p></div></article>
+        <article class="item" data-m="agrixe"><div class="stage"></div><div class="cap"><h3>AgriXe</h3><p>Pitch design</p></div></article>
+      </div>
+      <h2 class="group">Older</h2>
+      <div class="row">
+        <article class="item" data-m="arcon"><div class="stage"></div><div class="cap"><h3>ARCON</h3><p>Website revamp</p></div></article>
+        <article class="item" data-m="cfs"><div class="stage"></div><div class="cap"><h3>Centre for Sight</h3><p>Website redesign proposal</p></div></article>
+        <article class="item" data-m="oneplus"><div class="stage"></div><div class="cap"><h3>OnePlus</h3><p>Amazon brand store page</p></div></article>
+        <article class="item" data-m="fable"><div class="stage"></div><div class="cap"><h3>Fable</h3><p>Landing page</p></div></article>
+        <article class="item" data-m="glow-lovely"><div class="stage"></div><div class="cap"><h3>Glow &amp; Lovely</h3><p>Product landing page</p></div></article>
+        <article class="item" data-m="hccb"><div class="stage"></div><div class="cap"><h3>HCCB</h3><p>Products page design</p></div></article>
+      </div>
+    </div>
+    <p id="msg" role="status">Loading projects…</p>
+  </section>
+
+  <section class="view contact" id="v-contact" aria-labelledby="t-contact" hidden>
+    <img class="star s1" src="assets/star-left.svg" alt=""><img class="star s2" src="assets/star-right.svg" alt="">
+    <img class="grid" src="assets/grid.svg" alt="">
+    <h1 id="t-contact">Get in touch</h1>
+    <p class="where">Based in Bangalore, India</p>
+    <div class="cards">
+      <a class="card" href="mailto:joepeter08@gmail.com"><h2><span>Email</span><i></i></h2><p>joepeter08@gmail.com</p></a>
+      <a class="card" href="https://www.linkedin.com/in/joe-peter/" target="_blank" rel="noopener"><h2><span>LinkedIn</span><i></i></h2><p>linkedin.com/in/joe-peter</p></a>
+      <a class="card" href="https://be.net/joe_skyblu" target="_blank" rel="noopener"><h2><span>Behance</span><i></i></h2><p>be.net/joe_skyblu</p></a>
+    </div>
+  </section>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
