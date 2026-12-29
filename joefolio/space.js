@@ -51,7 +51,7 @@ const starMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,unifor
   vertexShader:`attribute vec4 info;uniform float t,dpr,twinkle;varying float a;varying float w;
     void main(){a=info.y*(1.-twinkle*.55*(.5+.5*sin(t*info.w+info.z)));w=fract(info.z*7.);gl_PointSize=max(info.x*dpr,1.5);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying float a;varying float w;
-    void main(){float d=length(gl_PointCoord-.5)*2.;vec3 c=w<.12?vec3(1.,.86,.68):w<.4?vec3(.7,.86,1.):vec3(.93,.96,1.);gl_FragColor=vec4(c,a*smoothstep(1.,.35,d));}`});
+    void main(){float d=length(gl_PointCoord-.5)*2.;vec3 c=w<.12?vec3(1.,.86,.68):w<.4?vec3(.7,.86,1.):vec3(.93,.96,1.);gl_FragColor=vec4(c,.8*a*smoothstep(1.,.35,d));}`});
 const dust=new THREE.Points(starGeo,starMat); scene.add(dust);
 
 const items=[...main.querySelectorAll('.item')].map((el,i)=>({el,i,stage:el.querySelector('.stage'),cfg:SET[el.dataset.m],g:new THREE.Group(),tx:0,ty:0,rx:0,ry:0,vx:0,vy:0,lift:0,on:false,x:null}));
