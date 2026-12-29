@@ -106,7 +106,7 @@ i{flex:none;width:calc(20*var(--u));height:calc(20*var(--u));background:url(asse
 header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc(120*var(--u)));background:linear-gradient(#000 25%,#0000);opacity:0;transition:opacity .4s}
 .deep header::before,[data-view=projects] header::before{opacity:.92}
 /* About, second part. Same width and columns as the three stat cards above it. */
-.deep .glows{opacity:.3}.deep #grid{opacity:.35}
+.deep .glows{opacity:.3}.deep #grid{opacity:.6}
 .cue{left:50%;top:auto!important;bottom:calc(34*var(--u));transform:translateX(-50%);display:grid;place-items:center;width:48px;height:44px;border:0;background:none;color:#a5a5a5;cursor:pointer;transition:opacity .4s,color .2s}
 .cue:hover{color:#fff}.cue svg{animation:cue 2.4s ease-in-out infinite}.deep .cue{opacity:0}
 @keyframes cue{50%{transform:translateY(6px)}}
