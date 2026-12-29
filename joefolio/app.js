@@ -36,3 +36,10 @@ setInterval(() => document.body.dataset.view === 'about' && !document.hidden && 
 addEventListener('hashchange', show);
 show();
 addEventListener('load', () => setTimeout(() => import('./space.js').catch(() => {}), 1500));
+
+// The logo makes one full turn on hover, and once when the page opens.
+const logo = document.querySelector('.logo');
+const spin = () => logo.classList.add('spin');
+logo.addEventListener('pointerenter', spin);
+logo.addEventListener('animationend', () => logo.classList.remove('spin'));
+setTimeout(spin, 700);
