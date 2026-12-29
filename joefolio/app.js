@@ -70,3 +70,32 @@ const spin = () => logo.classList.add('spin');
 logo.addEventListener('pointerenter', spin);
 logo.addEventListener('animationend', () => logo.classList.remove('spin'));
 setTimeout(spin, 700);
+
+// About, second part: blocks fade in as they are scrolled to, and the light show calms down behind the text.
+document.documentElement.classList.add('js');
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.rise').forEach(e => seen.observe(e));
+const deep = () => document.body.classList.toggle('deep', view === 'about' && scrollY > innerHeight * .4);
+addEventListener('scroll', deep, { passive: true });
+addEventListener('hashchange', deep);
+deep();
+document.getElementById('cue').onclick = () => document.getElementById('more').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+
+// Photos open larger, with previous and next.
+const photo = document.getElementById('photo'), shots = [...document.querySelectorAll('#photos a')];
+let at = 0;
+const showPhoto = i => {
+  at = (i + shots.length) % shots.length;
+  const caption = shots[at].textContent, img = document.getElementById('photo-img');
+  img.src = shots[at].href; img.alt = document.getElementById('photo-cap').textContent = caption;
+};
+document.getElementById('photos').addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); showPhoto(shots.indexOf(a)); photo.showModal();
+});
+document.getElementById('photo-close').onclick = () => photo.close();
+document.getElementById('photo-prev').onclick = () => showPhoto(at - 1);
+document.getElementById('photo-next').onclick = () => showPhoto(at + 1);
+photo.addEventListener('click', e => { if (e.target === photo || e.target.tagName === 'FIGURE') photo.close(); });
+photo.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPhoto(at - 1); if (e.key === 'ArrowRight') showPhoto(at + 1); });
