@@ -39,9 +39,20 @@ const reflections=r=>new THREE.PMREMGenerator(r).fromScene(studio,.025).texture;
 scene.environment=reflections(renderer);
 const key=new THREE.DirectionalLight(0xffffff,2.1); key.position.set(-.5,1,1.2); scene.add(key);
 
-// Faint dust gives the black some depth.
-const N=260,dp=new Float32Array(N*3); for(let i=0;i<N;i++){dp[i*3]=(Math.random()-.5)*3;dp[i*3+1]=(Math.random()-.5)*2;dp[i*3+2]=Math.random()*-2+.35}
-const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(dp,3)),new THREE.PointsMaterial({color:0x8f97a8,size:1.5,sizeAttenuation:false,transparent:true,opacity:.4,depthWrite:false})); scene.add(dust);
+// Stars: small round points at different depths, sizes and brightness, each twinkling at its own pace.
+const STARS=760, starPos=new Float32Array(STARS*3), starInfo=new Float32Array(STARS*4);
+for(let i=0;i<STARS;i++){
+  starPos.set([(Math.random()-.5)*3,(Math.random()-.5)*2.4,-.15-Math.random()*1.85],i*3);
+  const big=Math.random()**5;   // mostly tiny, a few larger
+  starInfo.set([1.9+big*2.4,.5+big*.4+Math.random()*.25,Math.random()*6.28,.4+Math.random()*1.1],i*4);   // size, brightness, phase, speed
+}
+const starGeo=new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(starPos,3)).setAttribute('info',new THREE.BufferAttribute(starInfo,4));
+const starMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},dpr:{value:1},twinkle:{value:still?0:1}},
+  vertexShader:`attribute vec4 info;uniform float t,dpr,twinkle;varying float a;varying float w;
+    void main(){a=info.y*(1.-twinkle*.55*(.5+.5*sin(t*info.w+info.z)));w=fract(info.z*7.);gl_PointSize=max(info.x*dpr,1.5);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying float a;varying float w;
+    void main(){float d=length(gl_PointCoord-.5)*2.;vec3 c=w<.12?vec3(1.,.86,.68):w<.4?vec3(.7,.86,1.):vec3(.93,.96,1.);gl_FragColor=vec4(c,a*smoothstep(1.,.35,d));}`});
+const dust=new THREE.Points(starGeo,starMat); scene.add(dust);
 
 const items=[...main.querySelectorAll('.item')].map((el,i)=>({el,i,stage:el.querySelector('.stage'),cfg:SET[el.dataset.m],g:new THREE.Group(),tx:0,ty:0,rx:0,ry:0,vx:0,vy:0,lift:0,on:false,x:null}));
 items.forEach(o=>{o.g.visible=false;scene.add(o.g)});
@@ -76,6 +87,8 @@ function frame(now){
   cx+=(mouse.x*W*.018*pan-cx)*ease;cy+=(-mouse.y*H*.018*pan-cy)*ease;
   cam.position.set(cx,cy,camZ);cam.lookAt(0,0,-camZ*.1);
   dust.rotation.z=still?0:Math.sin(t*.03)*.05;
+  dust.position.y=still?0:scrollY*.1;   // stars drift slower than the logos while scrolling
+  starMat.uniforms.t.value=t;starMat.uniforms.dpr.value=renderer.getPixelRatio();
   for(const o of items){
     if(!o.g.visible)continue;
     const r=o.stage.getBoundingClientRect(),c=o.cfg;
