@@ -137,8 +137,10 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
 .story p,.story ul{font-size:max(14px,calc(15*var(--u)));line-height:1.55;color:#c4c4c4;text-wrap:pretty}
 .story ul{margin:0;padding-left:1.2em}
 .photos-title{margin:calc(88*var(--u)) 0 calc(24*var(--u));font-weight:400;font-size:max(16px,calc(17*var(--u)));color:#fff}
-.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(28*var(--u))}
-.photos a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:calc(12*var(--u));background:#1a1a1a}
+/* Collage: two photos over a wide one, with a tall one on the right */
+.photos{display:grid;grid-template:"a b c" minmax(0,346fr) "d d c" minmax(0,322fr)/minmax(0,346fr) minmax(0,214fr) minmax(0,422fr);gap:calc(14*var(--u));aspect-ratio:1006/681}
+.photos a:nth-child(1){grid-area:a}.photos a:nth-child(2){grid-area:b}.photos a:nth-child(3){grid-area:c}.photos a:nth-child(4){grid-area:d}
+.photos a{position:relative;display:block;min-height:0;overflow:hidden;border-radius:calc(12*var(--u));background:#1a1a1a}
 .photos img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .photos span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(#0000,#000000c2);font-weight:400;font-size:14px;opacity:0;transition:opacity .3s}
 .photos a:focus-visible img{transform:scale(1.05)}@media(hover:hover) and (min-width:821px){.photos a:hover img{transform:scale(1.05)}}.photos a:focus-visible span{opacity:1}@media(hover:hover) and (min-width:821px){.photos a:hover span{opacity:1}}
@@ -238,7 +240,7 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
  .hero{height:auto;min-height:0;padding-bottom:52px}
  .more{--gap:52px;width:auto;max-width:500px;margin-top:0;padding:0 20px 120px}.more hr{width:auto;margin:0 0 var(--gap)}
  .me{grid-template-columns:minmax(0,1fr);gap:36px}.more .profile{padding:18px}.profile img{aspect-ratio:1/1.08}
- .story{gap:26px}.photos-title{margin:56px 0 18px}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .story{gap:26px}.photos-title{margin:56px 0 18px}.photos{grid-template:"a b" auto "c b" auto "d d" auto/minmax(0,1fr) minmax(0,1fr);gap:12px;aspect-ratio:auto}
  #photo figure{padding:76px 14px 84px}#photo figure img{max-height:100%}#photo-close{top:16px;right:16px}#photo-prev,#photo-next{top:auto;bottom:20px}#photo-prev{left:calc(50% - 52px)}#photo-next{right:calc(50% - 52px)}
  #pop{--g:16px;width:calc(100vw - 16px);height:calc(100svh - 16px)}#pop.bare{max-height:calc(100svh - 16px)}
  .pop-head{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px}.pop-text{display:contents}
@@ -254,8 +256,14 @@ header::before{content:"";position:absolute;inset:0 0 auto;height:max(104px,calc
 /* Phones and touch screens have no hover, so photo captions sit below each photo */
 @media(max-width:820px),(hover:none){
  .links{color:#fff}
- .photos{row-gap:20px}
- .photos a{aspect-ratio:auto;overflow:visible;border-radius:0;background:none}
- .photos img{aspect-ratio:1;height:auto;border-radius:12px;background:#1a1a1a}
+ .photos{row-gap:18px}
+ .photos a{display:flex;flex-direction:column;overflow:visible;border-radius:0;background:none}
+ .photos img{flex:1 1 0;height:0;min-height:0;border-radius:12px;background:#1a1a1a}
  .photos span{display:block;position:static;padding:9px 2px 0;background:none;font-size:14px;line-height:1.4;color:#c4c4c4;opacity:1}
+}
+/* On phones the first, third and fourth photos set the row heights; the second fills the tall slot */
+@media(max-width:820px){
+ .photos a:nth-child(n) img{flex:none;height:auto;aspect-ratio:1}
+ .photos a:nth-child(2) img{flex:1 1 0;height:0;aspect-ratio:auto}
+ .photos a:nth-child(4) img{aspect-ratio:16/10}
 }
