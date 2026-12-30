@@ -71,11 +71,12 @@ Promise.all(items.map(o=>loader.loadAsync('models/'+o.el.dataset.m+'.glb').then(
   r.scene.position.set(0,0,0);o.g.add(r.scene);o.g.visible=true;o.born=performance.now()+o.i*90
 }))).then(()=>msg.remove()).catch(e=>{msg.textContent='The 3D logos could not load. Please refresh the page.';console.error(e)});
 
-// Hover (or a sideways finger drag) tilts the logo towards the pointer, 10° at most.
+// Hover tilts the logo towards the pointer, 10° at most.
+const canHover=matchMedia('(hover:hover) and (min-width:821px)');   // on phones the logos tilt with scrolling instead
 const mouse={x:0,y:0};
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX/W*2-1;mouse.y=e.clientY/H*2-1}});
 items.forEach(o=>{
-  const move=e=>{const r=o.stage.getBoundingClientRect();const c=v=>Math.max(-1,Math.min(1,v));o.tx=c((e.clientY-r.top)/r.height*2-1)*MAX_TILT;o.ty=c((e.clientX-r.left)/r.width*2-1)*MAX_TILT;o.on=true;o.el.classList.add('on');main.classList.add('hot')};
+  const move=e=>{if(!canHover.matches||e.pointerType!=='mouse')return;const r=o.stage.getBoundingClientRect();const c=v=>Math.max(-1,Math.min(1,v));o.tx=c((e.clientY-r.top)/r.height*2-1)*MAX_TILT;o.ty=c((e.clientX-r.left)/r.width*2-1)*MAX_TILT;o.on=true;o.el.classList.add('on');main.classList.add('hot')};
   const out=()=>{o.tx=o.ty=0;o.on=false;o.el.classList.remove('on');main.classList.toggle('hot',items.some(q=>q.on))};
   o.el.addEventListener('pointerenter',move);o.el.addEventListener('pointermove',move);o.el.addEventListener('pointerleave',out);o.el.addEventListener('pointercancel',out);
 });
@@ -118,7 +119,7 @@ function openLogo(name,canvas){
     const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setPixelRatio(Math.min(devicePixelRatio,2));
     const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(FOV,1,.1,50);c.position.z=5.4;s.add(key.clone());
     mini={r,s,c,env:reflections(r),tx:0,ty:0,x:0,y:0};
-    canvas.addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();mini.tx=((e.clientY-b.top)/b.height*2-1)*MAX_TILT;mini.ty=((e.clientX-b.left)/b.width*2-1)*MAX_TILT});
+    canvas.addEventListener('pointermove',e=>{if(!canHover.matches)return;const b=canvas.getBoundingClientRect();mini.tx=((e.clientY-b.top)/b.height*2-1)*MAX_TILT;mini.ty=((e.clientX-b.left)/b.width*2-1)*MAX_TILT});
     canvas.addEventListener('pointerleave',()=>{mini.tx=mini.ty=0});
   }
   closeLogo();

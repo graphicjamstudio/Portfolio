@@ -39,7 +39,9 @@ function frame(now) {
 }
 function wake() { if (active && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
+const canHover = matchMedia('(hover:hover) and (min-width:821px)');   // no glow on phones and tablets
 addEventListener('pointermove', e => {
+  if (!canHover.matches || e.pointerType !== 'mouse') return;
   if (!m.on && m.a < .02) { m.x = e.clientX; m.y = e.clientY; }
   m.tx = e.clientX; m.ty = e.clientY; m.on = 1; wake();
 });

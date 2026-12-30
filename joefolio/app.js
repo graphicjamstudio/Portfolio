@@ -53,7 +53,8 @@ function roll() {
   clearTimeout(timer);
   timer = setTimeout(() => name.classList.remove('roll'), 1000);
 }
-name.addEventListener('pointerenter', roll);
+const canHover = matchMedia('(hover:hover) and (min-width:821px)');   // hover effects are for desktop only
+name.addEventListener('pointerenter', () => canHover.matches && roll());
 setInterval(() => document.body.dataset.view === 'about' && !document.hidden && roll(), 6000);
 
 // The grid rests while it can't be seen: on Projects, behind a pop-up, or in a hidden tab.
@@ -67,7 +68,7 @@ addEventListener('load', () => setTimeout(() => import('./space.js').catch(() =>
 // The logo makes one full turn on hover, and once when the page opens.
 const logo = document.querySelector('.logo');
 const spin = () => logo.classList.add('spin');
-logo.addEventListener('pointerenter', spin);
+logo.addEventListener('pointerenter', () => canHover.matches && spin());
 logo.addEventListener('animationend', () => logo.classList.remove('spin'));
 setTimeout(spin, 700);
 
